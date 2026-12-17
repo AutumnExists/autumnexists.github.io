@@ -122,69 +122,65 @@ function show(id){["menu","cut","game"].forEach(s=>$(s).hidden=s!==id);window.sc
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-/* Each topic has paraphrased true clues and false clues. A round uses 3 different topics: 1 lie + 2 truths.
-   "bad" lists topics that must not appear as truths beside that lie, so the lie is never exposed by a direct clash. */
+/* Each topic is ONE fact about the cache: t = the true statement, l = a lie that contradicts it, g = a group of
+   related topics. A fact is never stated twice in a game:
+   - a topic is used as a TRUTH at most once per game
+   - a topic is used as a LIE at most once per game
+   - a topic that has appeared as a lie is never later used as a truth (the debunked lie would give it away)
+   - a lie may contradict a truth already in the case notes (that is the deduction part of the game)
+   - the two truths in a round never share a group with that round's lie, so the lie is not exposed by a direct clash */
 const R="the reference coordinates";
 const C={
- water:{t:["The cache is hidden by a creek.","A creek runs right beside the hiding spot.","Water is close: the cache sits near a creek."],
-        l:["The cache is on a dry hilltop, nowhere near any water.","You will need a kayak to reach the cache."],bad:[]},
- container:{t:["The cache is a fake rock.","The cache is disguised as a rock that isn’t really a rock.","Look for a rock that is not a rock: that is the cache."],
-        l:["The cache is a standard metal ammo can.","The cache is a plastic lunchbox."],bad:["size"]},
- park:{t:["A park is within 0.6 miles of the cache.","You can reach a park in under 0.6 miles from the cache.","The cache is tucked close to a park, within 0.6 miles."],
-        l:["The closest park is more than 3 miles from the cache.","There is no park within 2 miles of the cache."],bad:[]},
- street:{t:["It’s a respectable name to give to your child.","The street’s name is a respectable one to give to your child.","Alex says the street has a name you could respectably give your child."],
-        l:["The cache is on a numbered avenue.","The cache is on a hiking trail, not a street."],bad:[]},
- place:{t:["The cache sits on the ground, not hanging.","Nothing is hanging: the cache rests on the floor.","You will find the cache down low, on the ground."],
-        l:["The cache is hanging from a tree branch.","The cache dangles from a hook above head height."],bad:["container"]},
- magnet:{t:["The cache is not magnetic.","A magnet will not help you find this cache.","The cache has no magnet and won’t cling to metal."],
-        l:["A magnet holds the cache onto a metal surface.","The cache is magnetic and clings to metal."],bad:["container"]},
- size:{t:["The cache is a micro cache.","The container is tiny: a micro.","Expect something very small, a micro cache."],
-        l:["The cache is a large container with room for trade items.","The cache is a regular-size box, bigger than a shoebox."],bad:["container"]},
- church:{t:["A church is within a mile of the cache.","You can walk to a church in under a mile from the cache.","The cache is less than a mile from a church."],
-        l:["The nearest church is more than 5 miles from the cache.","There is no church within 3 miles of the cache."],bad:[]},
- dist:{t:[`The cache is within 1 mile of ${R}.`,`It is a short walk from ${R}: about 15 minutes.`,`The cache is less than a mile away from ${R}.`],
-        l:[`The cache is more than 2 miles from ${R}.`,`From ${R} it is a long hike, over an hour away.`],bad:[]},
- ns:{t:[`The cache lies south of ${R}.`,`From ${R}, walk south.`,`Heading south from ${R} takes you toward the cache.`],
-        l:[`The cache lies north of ${R}.`,`From ${R}, walk north.`,`Heading north from ${R} takes you toward the cache.`],bad:[]},
- ew:{t:[`The cache lies west of ${R}.`,`From ${R}, the cache is toward the setting sun.`,`From ${R}, walk west.`],
-        l:[`The cache lies east of ${R}.`,`From ${R}, the cache is toward the sunrise.`,`From ${R}, walk east.`],bad:[]}
+ creek:{g:"water",t:"The cache is hidden by a creek.",l:"The cache is on a dry hilltop, nowhere near any water."},
+ low:{g:"water",t:"The hiding spot is low-lying, close to the water.",l:"The hiding spot is on a high ridge, far above any water."},
+ bridge:{g:"water",t:"A small footbridge crosses the creek near the cache.",l:"There is no bridge or crossing for miles around the cache."},
+ container:{g:"box",t:"The cache is a fake rock.",l:"The cache is a standard metal ammo can."},
+ size:{g:"box",t:"The cache is a micro cache.",l:"The cache is a large container with room for trade items."},
+ magnet:{g:"box",t:"The cache is not magnetic.",l:"A magnet holds the cache onto a metal surface."},
+ logbook:{g:"box",t:"Inside is a tiny paper log and nothing else.",l:"Inside is a stack of trade toys and no log at all."},
+ lid:{g:"box",t:"The container is watertight when closed.",l:"The container is an open tray with no lid."},
+ place:{g:"spot",t:"The cache sits on the ground, not hanging.",l:"The cache is hanging from a tree branch."},
+ shade:{g:"spot",t:"The hiding spot is shaded by trees.",l:"The hiding spot is in open sun with no trees in sight."},
+ flat:{g:"spot",t:"The ground at the hiding spot is flat.",l:"You must climb a steep cliff to reach the hiding spot."},
+ outdoors:{g:"spot",t:"The cache is outdoors, not inside any building.",l:"The cache is hidden inside a building."},
+ path:{g:"spot",t:"The hiding spot is visible from a public path.",l:"The cache is on private land behind a locked gate."},
+ bench:{g:"spot",t:"There is a bench within sight of the cache.",l:"There is nowhere to sit within a mile of the cache."},
+ park:{g:"near",t:"A park is within 0.6 miles of the cache.",l:"There is no park within 2 miles of the cache."},
+ church:{g:"near",t:"A church is within a mile of the cache.",l:"There is no church within 3 miles of the cache."},
+ parking:{g:"near",t:"Free parking is a short walk from the cache.",l:"There is no parking anywhere within miles of the cache."},
+ street:{g:"near",t:"The street’s name is a respectable one to give to your child.",l:"The cache is on a numbered avenue."},
+ dist:{g:"where",t:`The cache is within 1 mile of ${R}.`,l:`The cache is more than 2 miles from ${R}.`},
+ ns:{g:"where",t:`The cache lies south of ${R}.`,l:`The cache lies north of ${R}.`},
+ ew:{g:"where",t:`The cache lies west of ${R}.`,l:`The cache lies east of ${R}.`},
+ walk:{g:"where",t:"It is a short walk of about 15 minutes from the road.",l:"It is a long hike of over an hour from the nearest road."},
+ age:{g:"info",t:"The cache has been in place for years.",l:"The cache was hidden just last week."},
+ easy:{g:"effort",t:"The cache is rated easy: a beginner can find it.",l:"The cache is an expert-only puzzle that needs code-breaking."},
+ fee:{g:"info",t:"No ticket or permit is needed to reach the cache.",l:"You need a paid entry ticket to reach the cache."},
+ quick:{g:"effort",t:["The cache is a park and grab.","The cache can be found in less than 5 minutes."],l:["The cache is incredibly difficult to find.","The hide itself is a D5."]},
+ furry:{g:"effort",t:"It can be spotted easily by a furry friend.",l:"You must climb a tree to find it."},
+ geo:{g:"effort",t:"It is difficult to spot for a regular person, but not for a geocacher.",l:"The puzzle is not lying!"}
 };
-const TOPICS=Object.keys(C).filter(k=>k!=="water"); /* the creek clue is not a topic: it is in EVERY round as a true clue */
-const CREEK=["The cache is hidden by a creek.","A creek runs right beside the hiding spot.","Water is close: the cache sits near a creek.","Look for a creek: the cache is not far from its bank.","The hiding spot is close to a creek.","Alex says the creek is your landmark.","You will find the cache near the edge of a creek.","A creek is the best landmark for this cache.","Stand by the creek and you are almost at the cache.","The cache and a creek are neighbors.","Start by finding the creek; the cache is nearby."];
-let used=new Set();
-function pick(arr){ /* prefer wording not used yet this game */
-  let f=arr.filter(x=>!used.has(x)); if(!f.length){arr.forEach(x=>used.delete(x));f=arr}
-  const x=shuffle(f)[0];used.add(x);return x;
-}
-function valid(texts,topics){return new Set(texts).size===3&&new Set(topics).size===3&&texts.every(s=>s&&s.length>10)}
-function makeRoundOld(lt){
-  for(let n=0;n<30;n++){
-    const others=shuffle(TOPICS.filter(t=>t!==lt&&!C[lt].bad.includes(t))).slice(0,2);
-    const lie=pick(C[lt].l), t1=pick(C[others[0]].t), t2=pick(C[others[1]].t);
-    if(!valid([lie,t1,t2],[lt,...others]))continue;
-    const items=shuffle([{x:t1,l:0},{x:t2,l:0},{x:lie,l:1}]);
-    const idx=items.findIndex(i=>i.l); // kept inside this closure until the player accuses
-    return {texts:items.map(i=>i.x),check:()=>idx};
-  }
-  throw new Error("round failed validation");
-}
+const KEYS=Object.keys(C);
+let truthUsed=new Set(),lieUsed=new Set();
 
-/* Every round = the creek clue (true) + 1 other true clue + 1 lie, from 3 different topics.
-   The lie topic changes every round; the other true clue favors topics used least so far. */
-const tcount={};
-function makeRound(lt){
-  for(let n=0;n<40;n++){
-    const pool=TOPICS.filter(t=>t!==lt&&!C[lt].bad.includes(t));
-    const min=Math.min(...pool.map(t=>tcount[t]||0));
-    const o=shuffle(pool.filter(t=>(tcount[t]||0)===min))[0];
-    const lie=pick(C[lt].l),t1=pick(CREEK),t2=pick(C[o].t);
-    if(!valid([lie,t1,t2],[lt,"creek",o]))continue;
-    tcount[o]=(tcount[o]||0)+1;
-    const items=shuffle([{x:t1,l:0},{x:t2,l:0},{x:lie,l:1}]);
-    const idx=items.findIndex(i=>i.l);
-    return {texts:items.map(i=>i.x),check:()=>idx};
+function makeRound(){
+  const est=KEYS.filter(k=>truthUsed.has(k)&&!lieUsed.has(k));   /* facts already in the case notes */
+  const fresh=KEYS.filter(k=>!truthUsed.has(k)&&!lieUsed.has(k)); /* facts never mentioned */
+  for(const strict of [true,false]){
+    for(let n=0;n<40;n++){
+      const lt=est.length&&(Math.random()<.6||!fresh.length)?shuffle(est)[0]:shuffle(fresh)[0];
+      if(!lt)continue;
+      const pool=fresh.filter(k=>k!==lt&&(!strict||C[k].g!==C[lt].g));
+      if(pool.length<2)continue;
+      const [a,b]=shuffle(pool);
+      truthUsed.add(a);truthUsed.add(b);lieUsed.add(lt);
+      const P=v=>Array.isArray(v)?shuffle(v)[0]:v;
+      const items=shuffle([{x:P(C[a].t),l:0},{x:P(C[b].t),l:0},{x:P(C[lt].l),l:1}]);
+      const idx=items.findIndex(i=>i.l);
+      return {texts:items.map(i=>i.x),check:()=>idx};
+    }
   }
-  throw new Error("round failed validation");
+  throw new Error("not enough unused facts");
 }
 const PROTEST=["I SWEAR I’M NOT LYING!","That was a typo, not a lie!","In MY database, that was true!","I have never lied in my life. Today. Specifically today.","Objection! Alex was misquoted!","My sensors were clearly malfunctioning!","I was testing YOU, Detective!","That’s not a lie, that’s an alternative fact!","I swear on my battery, I’M NOT LYING!","Why would I lie? I’m a robot of honor!","It was a joke! Ha. Ha. Ha.","Check my circuits! I’m innocent!"];
 const SMUG=["Ha! You believed me!","Beep boop. Gullible detective detected.","I told you I never lie. Mostly.","Too easy, Detective.","My honesty circuits remain flawless. Ahem.","Another case, another win for Alex."];
@@ -192,9 +188,9 @@ let react="";
 function nextLine(a){if(!a._q||!a._q.length)a._q=shuffle(a);return a._q.pop()}
 function talk(){const a=$("alex");a.classList.add("talk");setTimeout(()=>a.classList.remove("talk"),1600)}
 /* ---------- state ---------- */
-let S,order,cur,sel,done,fresh,debunked,verified;
-function reset(){S={round:0,score:0,streak:0,best:0,right:0,wrong:0};order=shuffle(TOPICS).slice(0,ROUNDS);used=new Set();for(const k in tcount)delete tcount[k];debunked=[];verified=[];show("game");next()}
-function next(){if(S.round>=ROUNDS)return finish();cur=makeRound(order[S.round]);S.round++;sel=null;done=false;fresh=true;render()}
+let S,cur,sel,done,fresh,debunked,verified;
+function reset(){S={round:0,score:0,streak:0,best:0,right:0,wrong:0};truthUsed=new Set();lieUsed=new Set();debunked=[];verified=[];show("game");next()}
+function next(){if(S.round>=ROUNDS)return finish();cur=makeRound();S.round++;sel=null;done=false;fresh=true;render()}
 function head(){
   $("home").textContent="REFERENCE COORDS "+REF.lat+", "+REF.lng;
   $("stats").innerHTML=`<span>Interview <b>${Math.min(S.round,ROUNDS)}</b>/${ROUNDS}</span><span>Score <b>${S.score}</b></span><span>Streak <b>${S.streak}</b></span><button class="link" id="tomenu">Menu</button>`;
