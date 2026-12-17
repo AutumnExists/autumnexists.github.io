@@ -1,0 +1,6 @@
+{
+  "title": "The AI Is Lying",
+  "start": { "lat": 37.4275, "lon": -122.1697, "name": "Stanford Main Quad" },
+  "rounds": 5,
+  "unlockRadiusFeet": 300
+}
