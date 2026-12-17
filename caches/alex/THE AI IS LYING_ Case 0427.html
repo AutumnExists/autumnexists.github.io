@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE AI IS LYING: Case 0427</title>
+<meta name="claude:search" content="A geocaching detective game. A robot informant named Alex gives three clues about a hidden geocache, and exactly one is a lie. Watch the briefing, interview Alex for 10 rounds, keep case notes of debunked and verified clues, and earn a detective rank. Similar to Two Truths and a Lie with a noir case-file look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#dfe5ea;--card:#fcfcfd;--ink:#14161a;--mute:#566070;--sel:#2b4cff;--selbg:#e8ecff;--lie:#d62839;--liebg:#fde8ea;--ok:#1b7f55;--okbg:#e2f5ec;--eye:#18a7c9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1216;--card:#1a2027;--ink:#f1f3f6;--mute:#9aa6b4;--sel:#7d93ff;--selbg:#232a4d;--lie:#ff6b78;--liebg:#3a1c21;--ok:#4fd39a;--okbg:#14301f;--eye:#5fd6f2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1216;--card:#1a2027;--ink:#f1f3f6;--mute:#9aa6b4;--sel:#7d93ff;--selbg:#232a4d;--lie:#ff6b78;--liebg:#3a1c21;--ok:#4fd39a;--okbg:#14301f;--eye:#5fd6f2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(26px,6vw,42px);letter-spacing:-.03em;margin:0;line-height:1}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:12px}
+.home{color:var(--mute);font-size:14px;font-weight:500}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-weight:500;align-items:center}
+.stats b{font-weight:700}
+.link{background:none;border:0;font:inherit;color:var(--sel);font-weight:700;cursor:pointer;padding:4px 0;text-decoration:underline}
+.sub{color:var(--mute);margin:6px 0 18px}
+.stamp{display:inline-block;border:3px solid var(--lie);color:var(--lie);font-weight:700;padding:2px 12px;border-radius:6px;transform:rotate(-4deg);margin-bottom:14px}
+.center{text-align:center}
+.center .alex{margin:10px auto 18px;width:clamp(110px,30vw,170px)}
+.center p{max-width:460px;margin:10px auto;color:var(--mute)}
+.center .btn{max-width:420px;margin-left:auto;margin-right:auto}
+.scene{display:flex;gap:clamp(18px,4vw,30px);align-items:flex-start}
+.alex{flex:none;width:clamp(62px,16vw,110px)}
+.scene .alex{position:sticky;top:12px}
+.alex svg{width:100%;height:auto;display:block;overflow:visible}
+.alex .fill{fill:var(--card);stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.alex .ink{fill:var(--ink)}
+.alex .eye{fill:var(--eye);transition:fill .2s}
+.alex.caught .eye{fill:var(--lie)}
+.alex .mouth{transform-origin:50px 62px;transform-box:view-box}
+.alex.talk .mouth{animation:talk .25s infinite alternate}
+.alex .ant{transform-origin:50px 18px;animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(1)}to{transform:scaleY(2.6)}}
+@keyframes bob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.bubbles{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.bub{--bc:var(--ink);position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:4px solid var(--bc);border-radius:22px;padding:16px 18px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+.bub::before{content:"";position:absolute;left:-13px;top:50%;width:20px;height:20px;margin-top:-10px;background:inherit;border-left:4px solid var(--bc);border-bottom:4px solid var(--bc);transform:rotate(45deg);border-bottom-left-radius:4px}
+.bub:hover:not(:disabled){transform:translateX(3px);box-shadow:0 5px 0 var(--bc)}
+.bub:focus-visible,.btn:focus-visible,.link:focus-visible,.say:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+.bub:disabled{cursor:default}
+.num{flex:none;font-size:38px;font-weight:700;line-height:1;width:34px;text-align:center}
+.txt{font-size:clamp(16px,3.6vw,20px);font-weight:500}
+.bub.sel{--bc:var(--sel);background:var(--selbg);transform:translateX(3px);box-shadow:0 5px 0 var(--bc)}
+.bub.lie{--bc:var(--lie);background:var(--liebg);animation:pop .35s}
+.bub.true{--bc:var(--ok);background:var(--okbg);opacity:.85}
+.tag{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.lie .tag{color:var(--lie)}.true .tag{color:var(--ok)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.btn{display:block;width:100%;margin-top:16px;font:inherit;font-weight:700;font-size:18px;letter-spacing:.02em;padding:16px;border:4px solid var(--ink);border-radius:16px;background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.verdict{border:4px solid var(--ink);border-radius:20px;padding:16px 20px;background:var(--card);animation:rise .3s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict h2{margin:0 0 4px;font-size:28px;letter-spacing:-.02em}
+.verdict.good h2{color:var(--ok)}.verdict.bad h2{color:var(--lie)}
+.verdict p{margin:0;font-weight:700;letter-spacing:.04em}
+.say{position:relative;text-align:left;margin:0 auto 6px;max-width:520px;min-height:120px;padding:18px 20px;border:4px solid var(--ink);border-radius:22px;background:var(--card);font-size:clamp(17px,4vw,21px);font-weight:500;cursor:pointer}
+.say.nar{border-style:dashed;background:transparent}
+.say small{display:block;font-weight:700;color:var(--mute);margin-bottom:6px;letter-spacing:.04em}
+.notes{margin-top:26px;border:3px dashed var(--ink);border-radius:16px;padding:10px 16px;background:var(--card)}
+.notes summary{cursor:pointer;font-weight:700}
+.notes h3{margin:12px 0 4px;font-size:15px}
+.notes ul{margin:0;padding-left:20px}
+.notes .d{color:var(--lie);text-decoration:line-through}.notes .v{color:var(--ok)}
+.end{text-align:center;border:4px solid var(--ink);border-radius:20px;padding:24px 18px;background:var(--card)}
+.end h2{font-size:30px;margin:0 0 8px}
+.rank{font-size:22px;font-weight:700;color:var(--sel)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;text-align:left;max-width:340px;margin:16px auto}
+.react{--bc:var(--lie);position:relative;margin-top:2px;padding:12px 18px;border:4px solid var(--bc);border-radius:22px;background:var(--liebg);color:var(--lie);font-weight:700;font-size:clamp(16px,3.8vw,20px);animation:shake .5s}
+.react.smug{--bc:var(--ink);background:var(--card);color:var(--ink);animation:rise .3s}
+.react::before{content:"";position:absolute;left:-13px;top:50%;width:20px;height:20px;margin-top:-10px;background:inherit;border-left:4px solid var(--bc);border-bottom:4px solid var(--bc);transform:rotate(45deg);border-bottom-left-radius:4px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="menu" class="center">
+  <span class="stamp">CASE 0427 · CLASSIFIED</span>
+  <h1>THE AI IS LYING</h1>
+  <div class="alex" data-alex></div>
+  <p>A geocache has been found. The witness is a robot named Alex. Three clues per interview. One of them is a lie.</p>
+  <button class="btn" id="start">START INVESTIGATION</button>
+  <button class="btn alt" id="skip">SKIP BRIEFING</button>
+</section>
+
+<section id="cut" class="center" hidden>
+  <div class="alex" data-alex id="calex"></div>
+  <div class="say" id="say" tabindex="0" role="button" aria-live="polite"></div>
+  <button class="btn" id="cnext">NEXT</button>
+  <button class="link" id="cskip">Skip briefing</button>
+</section>
+
+<section id="game" hidden>
+  <div class="bar"><h1>THE AI IS LYING</h1><span class="home" id="home"></span></div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <p class="sub">Alex is describing the cache. Two clues are true. One is a lie.</p>
+  <div class="scene">
+    <div class="alex" id="alex" data-alex aria-hidden="true"></div>
+    <div class="bubbles" id="stage"></div>
+  </div>
+  <details class="notes" id="notes"></details>
+</section>
+</main>
+<script>
+const REF={lat:37.429218,lng:-122.122659}, ROUNDS=10;
+const ALEX=`<svg viewBox="0 0 100 150" aria-hidden="true"><g class="ant"><line x1="50" y1="18" x2="50" y2="2" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="4" r="6" class="ink"/></g><rect class="fill" x="10" y="18" width="80" height="62" rx="16"/><circle class="eye" cx="33" cy="42" r="9"/><circle class="eye" cx="67" cy="42" r="9"/><circle class="ink" cx="33" cy="42" r="3.5"/><circle class="ink" cx="67" cy="42" r="3.5"/><rect class="ink mouth" x="34" y="60" width="32" height="5" rx="2.5"/><rect class="fill" x="22" y="88" width="56" height="48" rx="12"/><circle class="eye" cx="50" cy="112" r="8"/><rect class="fill" x="2" y="94" width="14" height="30" rx="7"/><rect class="fill" x="84" y="94" width="14" height="30" rx="7"/></svg>`;
+document.querySelectorAll("[data-alex]").forEach(e=>e.innerHTML=ALEX);
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function show(id){["menu","cut","game"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* Each topic has paraphrased true clues and false clues. A round uses 3 different topics: 1 lie + 2 truths.
+   "bad" lists topics that must not appear as truths beside that lie, so the lie is never exposed by a direct clash. */
+const R="the reference coordinates";
+const C={
+ water:{t:["The cache is hidden by a creek.","A creek runs right beside the hiding spot.","Water is close: the cache sits near a creek."],
+        l:["The cache is on a dry hilltop, nowhere near any water.","You will need a kayak to reach the cache."],bad:[]},
+ container:{t:["The cache is a fake rock.","The cache is disguised as a rock that isn’t really a rock.","Look for a rock that is not a rock: that is the cache."],
+        l:["The cache is a standard metal ammo can.","The cache is a plastic lunchbox."],bad:["size"]},
+ park:{t:["A park is within 0.6 miles of the cache.","You can reach a park in under 0.6 miles from the cache.","The cache is tucked close to a park, within 0.6 miles."],
+        l:["The closest park is more than 3 miles from the cache.","There is no park within 2 miles of the cache."],bad:[]},
+ street:{t:["It’s a respectable name to give to your child.","The street’s name is a respectable one to give to your child.","Alex says the street has a name you could respectably give your child."],
+        l:["The cache is on a numbered avenue.","The cache is on a hiking trail, not a street."],bad:[]},
+ place:{t:["The cache sits on the ground, not hanging.","Nothing is hanging: the cache rests on the floor.","You will find the cache down low, on the ground."],
+        l:["The cache is hanging from a tree branch.","The cache dangles from a hook above head height."],bad:["container"]},
+ magnet:{t:["The cache is not magnetic.","A magnet will not help you find this cache.","The cache has no magnet and won’t cling to metal."],
+        l:["A magnet holds the cache onto a metal surface.","The cache is magnetic and clings to metal."],bad:["container"]},
+ size:{t:["The cache is a micro cache.","The container is tiny: a micro.","Expect something very small, a micro cache."],
+        l:["The cache is a large container with room for trade items.","The cache is a regular-size box, bigger than a shoebox."],bad:["container"]},
+ church:{t:["A church is within a mile of the cache.","You can walk to a church in under a mile from the cache.","The cache is less than a mile from a church."],
+        l:["The nearest church is more than 5 miles from the cache.","There is no church within 3 miles of the cache."],bad:[]},
+ dist:{t:[`The cache is within 1 mile of ${R}.`,`It is a short walk from ${R}: about 15 minutes.`,`The cache is less than a mile away from ${R}.`],
+        l:[`The cache is more than 2 miles from ${R}.`,`From ${R} it is a long hike, over an hour away.`],bad:[]},
+ ns:{t:[`The cache lies south of ${R}.`,`From ${R}, walk south.`,`Heading south from ${R} takes you toward the cache.`],
+        l:[`The cache lies north of ${R}.`,`From ${R}, walk north.`,`Heading north from ${R} takes you toward the cache.`],bad:[]},
+ ew:{t:[`The cache lies west of ${R}.`,`From ${R}, the cache is toward the setting sun.`,`From ${R}, walk west.`],
+        l:[`The cache lies east of ${R}.`,`From ${R}, the cache is toward the sunrise.`,`From ${R}, walk east.`],bad:[]}
+};
+const TOPICS=Object.keys(C).filter(k=>k!=="water"); /* the creek clue is not a topic: it is in EVERY round as a true clue */
+const CREEK=["The cache is hidden by a creek.","A creek runs right beside the hiding spot.","Water is close: the cache sits near a creek.","Look for a creek: the cache is not far from its bank.","The hiding spot is close to a creek.","Alex says the creek is your landmark.","You will find the cache near the edge of a creek.","A creek is the best landmark for this cache.","Stand by the creek and you are almost at the cache.","The cache and a creek are neighbors.","Start by finding the creek; the cache is nearby."];
+let used=new Set();
+function pick(arr){ /* prefer wording not used yet this game */
+  let f=arr.filter(x=>!used.has(x)); if(!f.length){arr.forEach(x=>used.delete(x));f=arr}
+  const x=shuffle(f)[0];used.add(x);return x;
+}
+function valid(texts,topics){return new Set(texts).size===3&&new Set(topics).size===3&&texts.every(s=>s&&s.length>10)}
+function makeRoundOld(lt){
+  for(let n=0;n<30;n++){
+    const others=shuffle(TOPICS.filter(t=>t!==lt&&!C[lt].bad.includes(t))).slice(0,2);
+    const lie=pick(C[lt].l), t1=pick(C[others[0]].t), t2=pick(C[others[1]].t);
+    if(!valid([lie,t1,t2],[lt,...others]))continue;
+    const items=shuffle([{x:t1,l:0},{x:t2,l:0},{x:lie,l:1}]);
+    const idx=items.findIndex(i=>i.l); // kept inside this closure until the player accuses
+    return {texts:items.map(i=>i.x),check:()=>idx};
+  }
+  throw new Error("round failed validation");
+}
+
+/* Every round = the creek clue (true) + 1 other true clue + 1 lie, from 3 different topics.
+   The lie topic changes every round; the other true clue favors topics used least so far. */
+const tcount={};
+function makeRound(lt){
+  for(let n=0;n<40;n++){
+    const pool=TOPICS.filter(t=>t!==lt&&!C[lt].bad.includes(t));
+    const min=Math.min(...pool.map(t=>tcount[t]||0));
+    const o=shuffle(pool.filter(t=>(tcount[t]||0)===min))[0];
+    const lie=pick(C[lt].l),t1=pick(CREEK),t2=pick(C[o].t);
+    if(!valid([lie,t1,t2],[lt,"creek",o]))continue;
+    tcount[o]=(tcount[o]||0)+1;
+    const items=shuffle([{x:t1,l:0},{x:t2,l:0},{x:lie,l:1}]);
+    const idx=items.findIndex(i=>i.l);
+    return {texts:items.map(i=>i.x),check:()=>idx};
+  }
+  throw new Error("round failed validation");
+}
+const PROTEST=["I SWEAR I’M NOT LYING!","That was a typo, not a lie!","In MY database, that was true!","I have never lied in my life. Today. Specifically today.","Objection! Alex was misquoted!","My sensors were clearly malfunctioning!","I was testing YOU, Detective!","That’s not a lie, that’s an alternative fact!","I swear on my battery, I’M NOT LYING!","Why would I lie? I’m a robot of honor!","It was a joke! Ha. Ha. Ha.","Check my circuits! I’m innocent!"];
+const SMUG=["Ha! You believed me!","Beep boop. Gullible detective detected.","I told you I never lie. Mostly.","Too easy, Detective.","My honesty circuits remain flawless. Ahem.","Another case, another win for Alex."];
+let react="";
+function nextLine(a){if(!a._q||!a._q.length)a._q=shuffle(a);return a._q.pop()}
+function talk(){const a=$("alex");a.classList.add("talk");setTimeout(()=>a.classList.remove("talk"),1600)}
+/* ---------- state ---------- */
+let S,order,cur,sel,done,fresh,debunked,verified;
+function reset(){S={round:0,score:0,streak:0,best:0,right:0,wrong:0};order=shuffle(TOPICS).slice(0,ROUNDS);used=new Set();for(const k in tcount)delete tcount[k];debunked=[];verified=[];show("game");next()}
+function next(){if(S.round>=ROUNDS)return finish();cur=makeRound(order[S.round]);S.round++;sel=null;done=false;fresh=true;render()}
+function head(){
+  $("home").textContent="REFERENCE COORDS "+REF.lat+", "+REF.lng;
+  $("stats").innerHTML=`<span>Interview <b>${Math.min(S.round,ROUNDS)}</b>/${ROUNDS}</span><span>Score <b>${S.score}</b></span><span>Streak <b>${S.streak}</b></span><button class="link" id="tomenu">Menu</button>`;
+  $("tomenu").onclick=()=>show("menu");
+}
+function notes(){
+  const n=$("notes"),open=n.open;
+  n.innerHTML=`<summary>Case notes (${debunked.length+verified.length})</summary><h3>Debunked lies</h3><ul>${debunked.map(x=>`<li class="d">${esc(x)}</li>`).join("")||"<li>None yet</li>"}</ul><h3>Verified facts</h3><ul>${verified.map(x=>`<li class="v">${esc(x)}</li>`).join("")||"<li>None yet</li>"}</ul>`;
+  n.open=open;
+}
+function render(){
+  head();notes();
+  const lie=cur.check(),a=$("alex");
+  a.classList.toggle("caught",done);
+  if(fresh){a.classList.add("talk");setTimeout(()=>a.classList.remove("talk"),1400);fresh=false}
+  const b=cur.texts.map((t,i)=>{
+    let c="bub",tag="";
+    if(done){c+=i===lie?" lie":" true";tag=`<span class="tag">${i===lie?"THE LIE":"TRUE"}${i===sel?" (your pick)":""}</span>`}
+    else if(i===sel)c+=" sel";
+    return `<button class="${c}" data-i="${i}" ${done?"disabled":""} aria-pressed="${i===sel}"><span class="num">${i+1}</span><span class="txt">${esc(t)}${tag}</span></button>`;
+  }).join("");
+  let f;
+  if(!done)f=`<button class="btn" id="go" ${sel===null?"disabled":""}>ACCUSE ALEX</button>`;
+  else{const ok=sel===lie;f=`<div class="verdict ${ok?"good":"bad"}"><h2>${ok?"CORRECT!":"INCORRECT!"}</h2><p>THE LIE HAS BEEN SPOTTED</p></div><div class="react ${ok?"":"smug"}">${esc(react)}</div><button class="btn" id="nx">${S.round>=ROUNDS?"CLOSE THE CASE":"GET NEXT GEOCLUE"}</button>`}
+  $("stage").innerHTML=b+f;
+  $("stage").querySelectorAll(".bub").forEach(x=>x.onclick=()=>{if(!done){sel=+x.dataset.i;render()}});
+  if($("go"))$("go").onclick=submit;
+  if($("nx"))$("nx").onclick=next;
+}
+function submit(){
+  if(sel===null||done)return;
+  done=true;const lie=cur.check();react=sel===lie?nextLine(PROTEST):nextLine(SMUG);talk();
+  cur.texts.forEach((t,i)=>{const L=i===lie?debunked:verified;if(!L.includes(t))L.push(t)});
+  if(sel===lie){S.streak++;S.right++;S.best=Math.max(S.best,S.streak);S.score+=100+Math.min(S.streak-1,5)*25}
+  else{S.streak=0;S.wrong++}
+  render();
+  const v=document.querySelector(".verdict");if(v)v.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(){
+  head();$("alex").classList.add("caught");
+  const r=S.right,rank=r>=9?"Chief Inspector":r>=7?"Senior Detective":r>=5?"Detective":r>=3?"Rookie":"Alex’s new accomplice";
+  $("stage").innerHTML=`<div class="end"><h2>Case closed</h2><p class="rank">${rank}</p>
+  <p>You exposed ${r} of Alex’s ${ROUNDS} lies. The exact location of the cache stays classified.</p>
+  <div class="grid"><span>Total score</span><b>${S.score}</b><span>Longest streak</span><b>${S.best}</b><span>Correct</span><b>${r}</b><span>Incorrect</span><b>${S.wrong}</b></div>
+  <button class="btn" id="again">REOPEN THE CASE</button><button class="btn alt" id="m2">BACK TO MENU</button></div>`;
+  $("again").onclick=reset;$("m2").onclick=()=>show("menu");
+}
+
+/* ---------- briefing cutscene ---------- */
+const SCENE=[
+ {n:1,t:"Case 0427. Someone hid a geocache. Alex, the robot informant, claims to have found it."},
+ {t:"Greetings, Detective. I have located the cache. I will describe it with perfect accuracy.",talk:1},
+ {t:"Each time you ask, I will give you three clues. Two are true. The other is... a creative interpretation.",talk:1,eyes:1},
+ {n:1,t:"Translation: Alex lies. Exactly once per interview, and always with total confidence."},
+ {t:"Trust me, Detective. I have never been wrong. Probably.",talk:1,eyes:1},
+ {n:1,t:"Spot the lie in ten interviews. Keep your case notes. Your only lead is the reference coordinates. The rest is up to you."}
+];
+let si=0,tm=null,typing=false,line="";
+function showLine(){
+  const p=SCENE[si],box=$("say");
+  box.className="say"+(p.n?" nar":"");
+  line=p.t;box.innerHTML=`<small>${p.n?"CASE FILE":"ALEX"}</small><span id="tx"></span>`;
+  const a=$("calex");a.classList.toggle("caught",!!p.eyes);a.classList.toggle("talk",!!p.talk);
+  $("cnext").textContent=si===SCENE.length-1?"BEGIN THE CASE":"NEXT";
+  if(reduce){$("tx").textContent=line;typing=false;a.classList.remove("talk");return}
+  let i=0;typing=true;clearInterval(tm);
+  tm=setInterval(()=>{i++;$("tx").textContent=line.slice(0,i);if(i>=line.length)endType()},22);
+}
+function endType(){clearInterval(tm);typing=false;$("tx").textContent=line;$("calex").classList.remove("talk")}
+function advance(){
+  if(typing)return endType();
+  if(++si>=SCENE.length)return reset();
+  showLine();
+}
+$("start").onclick=()=>{si=0;show("cut");showLine()};
+$("skip").onclick=reset;
+$("cnext").onclick=advance;$("say").onclick=advance;
+$("say").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();advance()}};
+$("cskip").onclick=()=>{endType();reset()};
+</script>
+</body>
+</html>
