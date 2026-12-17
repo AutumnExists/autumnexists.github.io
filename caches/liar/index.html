@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Is Lying</title>
+<meta name="description" content="A geographical deduction game. Alex knows where the cache is. Alex also lies once every round.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/logo.svg" alt="" width="26" height="26"><span>The AI Is Lying</span></div>
+  <div class="top-right">
+    <span id="score-box" class="hide">Score <b id="score">0</b></span>
+    <button id="sound-btn" class="ghost" aria-pressed="false" title="Toggle sound">Sound off</button>
+  </div>
+</header>
+
+<main>
+<!-- 1. WELCOME -->
+<section id="screen-welcome" class="screen active">
+  <div class="hero">
+    <h1 class="glitch" data-text="The AI is lying.">The AI is lying.</h1>
+    <p class="tagline">It knows where the cache is. It just doesn't know when to tell the truth.</p>
+    <div class="alex-card">
+      <img src="assets/alex.svg" alt="Alex" width="44" height="44">
+      <div><div class="who">Alex</div><p id="welcome-line">Welcome. I've identified the target location with 99.97% confidence. You, however, have not. Let's fix that.</p></div>
+    </div>
+    <div class="actions">
+      <button id="start-btn" class="primary">Start investigation</button>
+      <button id="resume-btn" class="ghost hide">Resume saved game</button>
+    </div>
+    <p class="fine">Five rounds. Three statements each. Exactly one is false.</p>
+  </div>
+</section>
+
+<!-- 2. LOCATION SETUP -->
+<section id="screen-setup" class="screen">
+  <div class="panel narrow">
+    <h2>Choose your starting point</h2>
+    <p>Everyone investigates from the same public reference point, so every clue means the same thing for every player.</p>
+    <div class="ref"><b>Stanford Main Quad</b><span>37.4275, -122.1697</span></div>
+    <p class="fine">This game never asks for your GPS location, and nothing about where you are is sent or stored.</p>
+    <div class="actions"><button id="setup-go" class="primary">Begin from here</button><button id="setup-back" class="ghost">Back</button></div>
+  </div>
+</section>
+
+<!-- 3-5. GAME -->
+<section id="screen-game" class="screen">
+  <div class="game">
+    <aside class="side">
+      <div class="progress" id="progress" aria-label="Round progress"></div>
+      <div class="alex-card small">
+        <img src="assets/alex.svg" alt="Alex" width="36" height="36">
+        <div><div class="who">Alex</div><p id="alex-line" aria-live="polite"></p></div>
+      </div>
+
+      <div id="round-box">
+        <h2 id="round-title"></h2>
+        <p class="muted" id="round-intro"></p>
+        <p class="ask">Which statement is the lie?</p>
+        <div id="statements" role="radiogroup" aria-label="Statements"></div>
+        <div class="actions">
+          <button id="accuse-btn" class="primary" disabled>That one is the lie</button>
+          <button id="hint-btn" class="ghost">Hint (-25)</button>
+        </div>
+        <div id="next-wrap" class="hide"><button id="next-btn" class="primary">Next round</button></div>
+      </div>
+
+      <div id="final-box" class="hide">
+        <h2>Final guess</h2>
+        <p class="muted">Set the red pin where you think the cache is. You can move it and guess as often as you like.</p>
+        <p id="pin-status" class="muted">No pin placed.</p>
+        <button id="submit-final" class="primary" disabled>Submit final guess</button>
+      </div>
+
+      <div class="clues">
+        <h3>Case notes</h3>
+        <ul id="clue-log"><li class="muted">Nothing yet.</li></ul>
+      </div>
+    </aside>
+
+    <div class="mapwrap">
+      <div class="toolbar" role="toolbar" aria-label="Map tools">
+        <button data-mode="pan" class="tool active">Move</button>
+        <button data-mode="eliminate" class="tool">Eliminate</button>
+        <button data-mode="flag" class="tool">Flag</button>
+        <button data-mode="pin" class="tool pinbtn hide">Final pin</button>
+        <span class="sep"></span>
+        <button id="finish-btn" class="ghost hide">Finish region</button>
+        <button id="cancel-btn" class="ghost hide">Cancel</button>
+        <button id="undo-btn" class="ghost">Undo</button>
+        <button id="reset-btn" class="ghost">Reset</button>
+      </div>
+      <div id="map" aria-label="Investigation map"></div>
+      <div id="map-hint" class="maphint">Drag to pan. Pick Eliminate to shade areas, or Flag to mark possible spots.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. VICTORY -->
+<section id="screen-win" class="screen">
+  <div class="panel narrow win">
+    <div class="stamp">Target identified</div>
+    <h2>You found it.</h2>
+    <p class="quote">"Well. You've successfully identified every discrepancy in my analysis."</p>
+    <p class="quote">"I have one final question."</p>
+    <p class="quote">"If you knew I was lying... why did you trust me in the first place?"</p>
+    <div class="coords-label">Coordinates unlocked</div>
+    <div class="coords" id="win-coords"></div>
+    <div class="actions"><button id="copy-coords" class="ghost">Copy coordinates</button><button id="again-btn" class="ghost">Play again</button></div>
+    <p class="fine" id="win-score"></p>
+    <p class="fine">Cache hunting reminder: respect private property, watch for creek edges and uneven ground, and rehide the container exactly as you found it.</p>
+  </div>
+</section>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

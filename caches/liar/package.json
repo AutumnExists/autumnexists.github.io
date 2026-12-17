@@ -1,0 +1,9 @@
+{
+  "name": "the-ai-is-lying",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node backend/dev-server.js",
+    "verify": "node backend/verify-claims.js"
+  }
+}
