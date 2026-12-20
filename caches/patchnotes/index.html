@@ -58,6 +58,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
 }
 @media(prefers-reduced-motion:reduce){.scan,.boot::after{animation:none}}
 .pz form{flex-wrap:wrap}.pz .fld{flex:1 1 220px;color:var(--mute);font-size:12px}.pz .fld input{width:100%;margin-top:3px}#term-out .ok{color:var(--green)}
+#cut{position:fixed;inset:0;z-index:70;background:#050807;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;gap:22px}#cut[hidden]{display:none}#cut pre{max-width:720px;width:100%;min-height:15em;white-space:pre-wrap;color:var(--green);font:600 15px/1.7 var(--mono);margin:0}#cut-skip{color:var(--mute)}
 </style>
 </head><body>
 <div class="scan" aria-hidden="true"></div><div id="toast" role="status"></div>
@@ -83,6 +84,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
   <h4>Investigation notes</h4><textarea id="notes" rows="6" placeholder="Notes are saved in this browser."></textarea>
 </aside>
 <section id="term" aria-label="Archive terminal"><div id="term-out"></div><label class="prompt">&gt;<input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal command"></label></section>
+<div id="cut" role="dialog" aria-modal="true" aria-label="Closing file" hidden><pre id="cut-txt"></pre><div><button id="cut-next">CONTINUE</button> <button id="cut-skip">SKIP</button></div></div>
 <script type="application/json" id="data-docs">[
  {
   "id": "DOC-OVR",
@@ -868,7 +870,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    ],
    [
     "Subject",
-    "RE: SHIFT NUMBER 14"
+    "RE: 14"
    ],
    [
     "Recovery status",
@@ -953,7 +955,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "RECOVERED"
    ]
   ],
-  "body": "FIELD-TEST CONCLUSION. Build 4613 retained the raw movement of 14 members of the public at calibration tile 14. None were staff. None agreed to it. The plan forbade it. I did not know of Amendment 3 until Lindqvist showed me, and by then the records were being rewritten. The harness is yours, PATHFINDER.\n\nI could not stop the shutdown. I could stop the finding from vanishing. The original is kept at tile 14, as every calibration copy is: where the test began.\n\nLOC-REF 14\nN  HD.FTRAIE\nW  ATT.ATENPA\n\nPositions are stored as the harness stores them. Tile 14 is marked by a steel upright beside running water. What I left is small, and it clings to steel. Take nothing. Sign the slip. A phrase is written on it: enter it to close the case.\n\nG. Kash",
+  "body": "FIELD-TEST CONCLUSION. Build 4613 retained the raw movement of 14 members of the public at calibration tile 14. None were staff. None agreed to it. The plan forbade it. I did not know of Amendment 3 until Lindqvist showed me, and by then the records were being rewritten.\n\nI could not stop the shutdown. I could stop the finding from vanishing. The original is kept at tile 14, as every calibration copy is: where the test began.\n\nLOC-REF 14\nN  HD.FTRAIE\nW  ATT.ATENPA\n\nPositions are stored as the harness stores them. Tile 14 is marked by a steel upright beside running water. What I left is small, and it clings to steel. Take nothing. Sign the slip. A phrase is written on it: enter it to close the case.\n\nG. Kash",
   "needs": "p08",
   "classification": "CLOSED",
   "meta": "CREATED 2019-10-20\nAUTHOR EMP-2200\nORIGINAL, NEVER MODIFIED"
@@ -1012,8 +1014,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "Compare the official and recovered release histories. One release was removed from the public record. Submit its credential (version tag and build number).",
    "reward": "BUG TRACKER ACCESS GRANTED",
    "hints": [
-    "Ledgers agree until someone needs them not to.",
-    "Count the entries before you read them."
+    "Two versions of the same history. Find the discrepancy.",
+    "Something that was there is now gone."
    ],
    "after": ">> TRACKER INDEX MOUNTED.",
    "answers": [
@@ -1028,8 +1030,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "Order the four incident reports by when events actually happened, not by their administrative timestamps. Read the ARCHIVE TAGS in that order, as that is the REPORTER'S EMPLOYEE IDENTIFIER, and submit it.",
    "reward": "EMPLOYEE IDENTIFIER RECOVERED",
    "hints": [
-    "A stamp tells you when a clerk touched a page, not when the thing happened.",
-    "Every report leans on one that came before. Begin with the one that leans on none."
+    "The timestamps were edited. See what the reports say about each other.",
+    "Follow who is responding to whom."
    ],
    "after": ">> REPORTER IDENTIFIED. THE DIRECTORY MAY NOT AGREE.",
    "answers": [
@@ -1044,8 +1046,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "An employee named in the incident reports is absent from the current directory. Retrieve the historical record and submit the access revocation ticket reference.",
    "reward": "ARCHIVE CREDENTIAL 1 OF 2 ISSUED",
    "hints": [
-    "A sequence with a hole in it is a sentence with a word missing.",
-    "Some doors open from the terminal that are not painted on the wall."
+    "A list that skips a number.",
+    "Not every record is on the shelf."
    ],
    "after": ">> NOTE: THE ARCHIVE NEEDS A SECOND, SEPARATE CREDENTIAL FROM THE DATABASE.",
    "answers": [
@@ -1059,8 +1061,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "One edit after the project freeze has no approved change ticket. Find which document it altered, then find that document in the approved project plan. Submit the gate ticket of its phase.",
    "reward": "ARCHIVE CREDENTIAL 2 OF 2 ISSUED",
    "hints": [
-    "After the lock came down, only a ticket could open it. One door was opened without a key.",
-    "What was changed was promised to someone in the plan. Find whose promise it was."
+    "The freeze changed the rules. Check who followed them.",
+    "What was touched belonged to somebody's plan."
    ],
    "after": ">> PLAN CROSS-REFERENCED. COMPARE WHAT WAS PROMISED WITH WHAT WAS DONE.",
    "answers": [
@@ -1075,8 +1077,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "Amendment 3 to the project plan is damaged. Match the recovered attachment fragments to the gaps. Who was to receive the raw records? Submit the party's name.",
    "reward": "EVIDENCE OF INTENTIONAL COVER-UP RECOVERED",
    "hints": [
-    "A torn page still remembers the shape of its edges.",
-    "A name that is never written can still be reached through the contract that carries it."
+    "The damaged paragraphs and the fragments share small details.",
+    "A number in one place points to a name in another."
    ],
    "after": ">> AMENDMENT 3 RECONSTRUCTED. THE OFFICIAL EXPLANATION WAS FABRICATED.",
    "answers": [
@@ -1091,8 +1093,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "Two records claim to authorize the changes to the field-test records, and they cite different batch identifiers. Decide which authorization is genuine and submit its batch identifier.",
    "reward": "AUTHORIZATION IDENTIFIER RECOVERED",
    "hints": [
-    "A meeting cannot discuss a letter that has not yet been written.",
-    "Paper can claim any date. Metadata is rarely so vain."
+    "Two stories, and only one fits the dates.",
+    "Records have birthdays. Ask them."
    ],
    "after": ">> AUTHORIZATION TRACED. THE REVIEW MEETING DID NOT HAPPEN WHEN IT CLAIMS.",
    "answers": [
@@ -1107,8 +1109,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "A recovered message from the administrative office is encoded. Work out the method from what you already hold, decode it, and submit the recovery reference it gives.",
    "reward": "FINAL RECOVERY REFERENCE RECOVERED",
    "hints": [
-    "Subjects are rarely just subjects.",
-    "Count what first went wrong, then turn the alphabet back by that much."
+    "Subjects are not always just subjects.",
+    "The scramble is regular, and the number you need has appeared before."
    ],
    "after": ">> FT-07 WAS SEPARATED FROM THE ARCHIVE ON PURPOSE.",
    "answers": [
@@ -1123,8 +1125,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "File your conclusion. Every finding must match the record. In the terminal: CONCLUDE build employee surname batch ref client.",
    "reward": "CASE CONCLUSION FILED",
    "hints": [
-    "The case has six threads. Pull each one to its end.",
-    "Every answer you need has been written down once already."
+    "Every piece has already been solved.",
+    "Six findings, from six places."
    ],
    "after": ">> CASE FILE CLOSED. FINAL REPORT AND RECOVERED DOCUMENT RELEASED.",
    "multi": [
@@ -1184,8 +1186,8 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "prompt": "The recovered field-test document says where the original finding was left. Reach it, and enter the phrase on the slip.",
    "reward": "CASE WP-0194 RESOLVED",
    "hints": [
-    "Numbers wear letters when they do not want to be searched for.",
-    "The first test was calibrated beside moving water. Take nothing. Leave your mark."
+    "Numbers can hide as letters. The key is a name you have seen.",
+    "Where the first test began, something was left behind."
    ],
    "after": ">> INVESTIGATION COMPLETE. CASE WP-0194: RESOLVED.",
    "answers": [
@@ -1223,8 +1225,10 @@ function initTerminal(api) {
   const banner = () => print(`ASTERION ARCHIVE TERMINAL\nBUILD 4.19.2\n\nUSER: GUEST_0194\nACCESS LEVEL: ${api.level()}\nPREVIOUS SESSION: GUEST_0187 | 2020-01-30 23:58 | TERMINATED ABNORMALLY\n\nTYPE HELP FOR AVAILABLE COMMANDS.\n`);
   banner();
   const cmds = {
-    HELP: () => 'HELP     list commands\nSTATUS   investigation and clearance progress\nDIR [x]  list sections, or records in section x\nSEARCH q search accessible titles and IDs\nOPEN id  open a record\nACCESS   enter a credential (ACCESS <credential>)\nHISTORY  previously opened records\nCLEAR    clear the screen\nCONCLUDE file the final case conclusion (recovery)\n\nREVIEWER UTILITIES\nTRACE id         recovered record metadata\nDECODE m text    convert text using a named method',
+    HELP: () => 'HELP     list commands\nSTATUS   investigation and clearance progress\nDIR [x]  list sections, or records in section x\nSEARCH q search accessible titles and IDs\nOPEN id  open a record\nACCESS   enter a credential (ACCESS <credential>)\nHISTORY  previously opened records\nCLEAR    clear the screen\nCONCLUDE file the final case conclusion (recovery)\nHINT     hint for your most recent unsolved puzzle\nREPLAY   replay the closing file (after the case is solved)\n\nREVIEWER UTILITIES\nTRACE id         recovered record metadata\nDECODE m text    convert text using a named method',
     STATUS: () => api.status(),
+    HINT: () => api.hint(),
+    REPLAY: () => api.replay(),
     TRACE: a => a ? api.trace(a) : 'USAGE: TRACE <record id>',
     DECODE: a => { const [m, ...t] = a.split(/\s+/); return t.length ? api.decode(m, t.join(' ')) : 'USAGE: DECODE <method> <text>'; },
     CONCLUDE: async a => await api.conclude(a),
@@ -1292,7 +1296,7 @@ function solve(p) {
   if (nd.some(d => d.hideId)) lines.push('>> A RESTRICTED RECORD IS NOW READABLE');
   SEC.filter(s => !isOpen(s) && s.requires.includes(p.id)).forEach(s => lines.push(`>> ${s.name}: ${s.requires.filter(r => S.solved[r]).length}/${s.requires.length} evidence credentials held`));
   if (p.after) lines.push(p.after);
-  renderSide(); route(); toast(lines[0]);
+  renderSide(); route(); toast(lines[0]); if (p.id === 'p09') setTimeout(cutscene, 1500);
   return lines.join('\n');
 }
 async function tryCred(text) { // tries every unsolved puzzle in an unlocked section
@@ -1323,18 +1327,18 @@ function pcard(p) {
 function secView(id) {
   const s = sec(id); if (!s) return home();
   if (!isOpen(s)) return denied(s);
-  S.visited[id] = 1; save(S); renderSide();
+  S.visited[id] = 1; S.lastSec = id; save(S); renderSide();
   const docs = D.filter(d => d.section === id);
   main.innerHTML = `<h2>${esc(s.name)}<span class="badge s-${status(s).replace(/ /g, '')}">${status(s)}</span></h2><p class="muted">${esc(s.blurb)}</p>
   <ul class="docs">${docs.map(d => accessible(d) ? `<li><a href="#/d/${d.id}">${d.id}</a>  ${esc(d.title)}</li>` : `<li class="lock">[RESTRICTED] ${d.hideId ? '' : d.id + '  '}${esc(d.title)}</li>`).join('')}</ul>
   ${secPz(id).map(pcard).join('')}
-  ${id === 'recovery' && S.solved.p09 ? `<div class="doc end"><pre>INVESTIGATION COMPLETE.\n\nCASE WP-0194\n\nSTATUS: RESOLVED.\nARCHIVE STATUS: RECOVERED.\n\nEND OF FILE.</pre></div>` : ''}`;
+  ${id === 'recovery' && S.solved.p09 ? `<div class="doc end"><pre>INVESTIGATION COMPLETE.\n\nCASE WP-0194\n\nSTATUS: RESOLVED.\nARCHIVE STATUS: RECOVERED.\n\nEND OF FILE.</pre><button type="button" data-replay>REPLAY CLOSING FILE</button></div>` : ''}`;
 }
 function docView(id) {
   const d = findDoc(id); if (!d) return home();
   if (!accessible(d)) return denied(sec(d.section), d);
   if (!S.discovered.includes(d.id)) S.discovered.push(d.id);
-  S.history = S.history.filter(x => x !== d.id).concat(d.id); S.visited[d.section] = 1; save(S); renderSide(d);
+  S.history = S.history.filter(x => x !== d.id).concat(d.id); S.visited[d.section] = 1; S.lastSec = d.section; save(S); renderSide(d);
   main.innerHTML = `<article class="doc"><div class="stamp">${esc(d.classification || 'RESTRICTED')}</div>
   <div class="hdr">ASTERION SOFTWARE | ${TPL[d.template] || 'RECORD'}</div>
   <table>${d.fields.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${fmt(v)}</td></tr>`).join('')}</table><pre>${fmt(d.body)}</pre></article>
@@ -1365,6 +1369,7 @@ main.addEventListener('submit', async e => {
   if (ok) tp(solve(p), 'ok'); else card.querySelector('.msg').textContent = p.multi ? 'One or more findings do not match the record.' : 'Not accepted. Re-check the evidence.';
 });
 main.addEventListener('click', e => {
+  if (e.target.closest('[data-replay]')) return cutscene();
   const b = e.target.closest('[data-hint]'); if (!b) return;
   S.hints[b.dataset.hint] = Math.min(+b.dataset.max, (S.hints[b.dataset.hint] || 0) + 1); save(S); route();
 });
@@ -1376,6 +1381,24 @@ $('#b-term').addEventListener('click', () => document.body.classList.toggle('sho
 $('#b-nav').addEventListener('click', () => document.body.classList.toggle('show-left'));
 $('#b-ev').addEventListener('click', () => document.body.classList.toggle('show-right'));
 addEventListener('hashchange', route);
+
+const CUT = ["ASTERION SOFTWARE\nINTERNAL RECORDS DIVISION\nCASE WP-0194: CLOSING FILE\n\nThe slip is signed. The phrase is entered.\nThe record is whole again.", "2019-12\n\nWAYPOINT is closed. The release notes say budget restructuring. Giyo Kash resigns the same week and tells no one why.\n\nR. Holm presents the savings to the board.", "2020-02\n\nK. Lindqvist's copies leave the building on a personal drive: the build logs, the amendment, minutes with a creation date that does not fit. They reach a data-protection regulator and one journalist.\n\nThis archive is what survived of them.", "2020-04\n\nThe contract register explains the rest. MRD-77 was never only a data licence. Meridian Holdings merged the raw traces into visit-pattern profiles and sold access through three brokers.\n\nFourteen strangers at tile 14 became rows in a product. Asterion never built that product. It supplied the data, and signed the amendment that allowed it.", "2020-06\n\nThe regulator finds that Amendment 3 was signed without the plan author's signature, against the plan's own rule. Batch CB-1019 and the backdated minutes are entered as evidence of concealment.\n\nR. Holm resigns, is fined, and is barred from directing a company.", "2020-09\n\nMRD-77 is voided. Meridian is ordered to delete every LOC-REF record and every profile built from them, and to name its brokers. Some of the brokers no longer exist by the time the order is served.", "2021-03\n\nAsterion Software dissolves and its assets are sold. The last department to close is Internal Records, which stays open only to hand over the archive you have just read.", "2021-05\n\nEMP-2207 is restored to the directory. The reversal is one line long. R. Vance's four reports are cited in the decision, in the order he wrote them.\n\nThe fourteen people captured at tile 14 are notified. Most never knew they had been part of a test.", "Nobody ever moves the copy at tile 14. Every calibration site keeps one, and it was never Kash's to remove.\n\nYears later, someone with a recovered archive and a cipher key reads two lines of letters, finds a steel post by the water, and signs the slip.\n\nThat is the last entry in the log.", "INVESTIGATION COMPLETE.\n\nCASE WP-0194\n\nSTATUS: RESOLVED.\nARCHIVE STATUS: RECOVERED.\n\nEND OF FILE."];
+function cutscene() {
+  const el = $('#cut'), tx = $('#cut-txt'), nx = $('#cut-next'), fast = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let i = 0, timer, typing = false, full = '';
+  const key = e => { if (e.key === 'Escape') close(); };
+  function close() { clearInterval(timer); el.hidden = true; removeEventListener('keydown', key); }
+  function show() {
+    if (i >= CUT.length) return close();
+    full = CUT[i++]; nx.textContent = i >= CUT.length ? 'CLOSE FILE' : 'CONTINUE'; clearInterval(timer);
+    if (fast) { tx.textContent = full; typing = false; return; }
+    let k = 0; typing = true;
+    timer = setInterval(() => { k += 2; tx.textContent = full.slice(0, k); if (k >= full.length) { clearInterval(timer); typing = false; } }, 16);
+  }
+  nx.onclick = () => { if (typing) { clearInterval(timer); tx.textContent = full; typing = false; } else show(); };
+  $('#cut-skip').onclick = close; addEventListener('keydown', key);
+  el.hidden = false; tx.textContent = ''; show(); nx.focus();
+}
 
 /* ---------- boot ---------- */
 (async function init() {
@@ -1396,6 +1419,15 @@ addEventListener('hashchange', route);
     open: id => { const d = findDoc(id); if (!d && GHOST[id.trim().toUpperCase()]) return GHOST[id.trim().toUpperCase()]; if (!d || (d.hideId && !accessible(d))) return 'NO SUCH RECORD'; if (!accessible(d)) return 'ACCESS DENIED'; location.hash = '#/d/' + d.id; return 'OPENING ' + d.id; },
     trace: id => { const d = findDoc(id); if (!d && GHOST[id.trim().toUpperCase()]) return 'NO METADATA HELD'; if (!d || (d.hideId && !accessible(d))) return 'NO SUCH RECORD'; if (!accessible(d)) return 'ACCESS DENIED'; return 'TRACE ' + d.id + '\n' + (d.meta || 'METADATA STRIPPED'); },
     decode,
+    hint: () => {
+      const open = PZ.filter(p => !S.solved[p.id] && isOpen(sec(p.section)));
+      if (!open.length) return 'NO OPEN LINES OF INQUIRY';
+      const p = open.find(x => x.section === S.lastSec) || open[0], h = S.hints[p.id] || 0, head = `PUZZLE ${p.id.slice(1)}: ${p.title}`;
+      if (h >= p.hints.length) return head + '\n' + p.hints.map((t, i) => `HINT ${i + 1}: ${t}`).join('\n') + '\nNO FURTHER HINTS FOR THIS PUZZLE.';
+      S.hints[p.id] = h + 1; save(S); if (location.hash === '#/s/' + p.section) route();
+      return `${head}\nHINT ${h + 1} OF ${p.hints.length}: ${p.hints[h]}`;
+    },
+    replay: () => { if (!S.solved.p09) return 'ACCESS DENIED'; cutscene(); return 'LOADING CLOSING FILE...'; },
     conclude: async a => { const p = PZ.find(x => x.multi), t = a.split(/\s+/).filter(Boolean); if (!isOpen(sec(p.section))) return 'ACCESS DENIED'; if (S.solved[p.id]) return 'CASE CONCLUSION ALREADY FILED'; if (t.length !== p.multi.length) return 'USAGE: CONCLUDE ' + p.multi.map(m => '<' + m.key + '>').join(' '); const ok = (await Promise.all(t.map((x, i) => check(p, x, i)))).every(Boolean); return ok ? solve(p) : 'CONCLUSION REJECTED: ONE OR MORE FINDINGS DO NOT MATCH THE RECORD'; },
     history: () => S.history.length ? S.history.join('\n') : 'NO RECORDS OPENED',
     cred: tryCred, focusCred: () => { document.body.classList.add('show-right'); $('#cred-in').focus(); }
