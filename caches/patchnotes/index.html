@@ -57,6 +57,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
  main{padding:16px 12px;overflow:visible}.doc{padding:16px 14px;font-size:14px}#term{grid-column:1;position:fixed;bottom:0;left:0;right:0}
 }
 @media(prefers-reduced-motion:reduce){.scan,.boot::after{animation:none}}
+.pz form{flex-wrap:wrap}.pz .fld{flex:1 1 220px;color:var(--mute);font-size:12px}.pz .fld input{width:100%;margin-top:3px}#term-out .ok{color:var(--green)}
 </style>
 </head><body>
 <div class="scan" aria-hidden="true"></div><div id="toast" role="status"></div>
@@ -118,12 +119,13 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "LIMITED"
    ]
   ],
-  "body": "WAYPOINT was a location-indexing research project founded by Giyo Kash in 2018. Official records state it was discontinued in November of 2019 following a budget restructuring.\n\nA recovered internal copy of the release history has been added to this archive. The official publication may differ from this one. \n\nARCHIVE CONVENTION: a credential is the identifier of the record at issue. For a release record the identifier is the version tag exactly as written, followed by the build number.",
+  "body": "WAYPOINT was a location-indexing research project founded by Giyo Kash in 2018. Official records state it was discontinued in November of 2019 following a budget restructuring.\n\nA recovered internal copy of the release history has been added to this archive. The official publication may differ from this one.\n\nARCHIVE CONVENTION: a credential is the identifier of the record at issue. For a release record the identifier is the version tag exactly as written, followed by the build number.\n\nREVIEWER UTILITIES (terminal): TRACE shows recovered record metadata. DECODE converts text using a named method. Neither tells you what to look for.",
   "classification": "LIMITED",
   "related": [
    "DOC-CL-OFF",
    "DOC-CL-INT"
-  ]
+  ],
+  "meta": "CREATED 2020-02-03 09:00\nAUTHOR RECORDS DIVISION"
  },
  {
   "id": "DOC-CL-OFF",
@@ -148,11 +150,12 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "OFFICIAL"
    ]
   ],
-  "body": "v0.6.0      build 4411   2019-06-14   Location index prototype. Sync service added.\nv0.7.0      build 4502   2019-08-02   Offline map tiles. Field-test harness.\nv0.7.2      build 4587   2019-09-20   Sync stability fixes.\nv0.8.0      build 4690   2019-11-11   Final maintenance release. Project discontinued (budget restructuring).",
+  "body": "v0.6.0      build 4411   2019-06-14   Location index prototype. Sync service added.\nv0.7.0      build 4502   2019-08-02   Offline map tiles. PATHFINDER field-test harness.\nv0.7.2      build 4587   2019-09-20   Sync stability fixes.\nv0.8.0      build 4690   2019-11-11   Final maintenance release. Project discontinued (budget restructuring).",
   "classification": "PUBLIC",
   "related": [
    "DOC-CL-INT"
-  ]
+  ],
+  "meta": "CREATED 2020-01-14 23:51\nLAST MODIFIED 2020-01-14 23:58\nMODIFIED BY ADM-0007\nREVISIONS 3"
  },
  {
   "id": "DOC-CL-INT",
@@ -177,11 +180,12 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "UNVERIFIED"
    ]
   ],
-  "body": "v0.6.0      build 4411   2019-06-14   Location index prototype. Sync service added.\nv0.7.0      build 4502   2019-08-02   Offline map tiles. Field-test harness.\nv0.7.2      build 4587   2019-09-24   Sync stability fixes.\nv0.7.3-FT   build 4613   2019-10-09   Field-test build. LOC-REF layer enabled for unlisted records.\nv0.8.0      build 4690   2019-11-11   Removes LOC-REF layer. Shutdown ordered by administration.",
+  "body": "v0.6.0      build 4411   2019-06-14   Location index prototype. Sync service added.\nv0.7.0      build 4502   2019-08-02   Offline map tiles. PATHFINDER field-test harness.\nv0.7.2      build 4587   2019-09-24   Sync stability fixes.\nv0.7.3-FT   build 4613   2019-10-09   Field-test build. LOC-REF layer enabled for unlisted records.\nv0.8.0      build 4690   2019-11-11   Removes LOC-REF layer. Shutdown ordered by administration.",
   "classification": "RESTRICTED",
   "related": [
    "DOC-CL-OFF"
-  ]
+  ],
+  "meta": "RECOVERED COPY\nORIGIN WORKSTATION OF EMP-2208\nLAST MODIFIED 2019-11-12\nTHIS IS EARLIER THAN THE OFFICIAL VERSION"
  },
  {
   "id": "DOC-BT-00",
@@ -210,7 +214,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "Redacted reporter fields"
    ]
   ],
-  "body": "Reporter fields in the recovered incident reports are redacted pending review. Each report carries an archive tag. Read the tags in the true order of events to complete the reporter identifier: EMP- followed by the tags.\n\nAdministrative timestamps were edited after the fact and should not be trusted without a second reference.",
+  "body": "Reporter fields in the recovered incident reports are redacted pending review. Each report carries an archive tag. Read the tags in the true order of events to complete the reporter identifier: EMP- followed by the tags.\n\nAdministrative timestamps were edited after the fact and should not be trusted without a second reference. Creation metadata on these reports was stripped.",
   "related": [
    "IR-0409",
    "IR-0411",
@@ -425,10 +429,11 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "See entries"
    ]
   ],
-  "body": "ID         NAME            DEPARTMENT   STATUS\nEMP-2201   M. Alvarez      Systems      Active\nEMP-2202   T. Okafor       Mapping      Active\nEMP-2203   L. Brandt       Docs         Active\nEMP-2204   S. Whitlock     QA           Active\nEMP-2205   D. Hartmann     Field Test   Active\nEMP-2206   P. Nasser       Field Test   Transferred\nEMP-2208   K. Lindqvist    Admin        Active\nEMP-2209   J. Moreau       Build        Active\nEMP-2210   A. Castellan    Security     Active\nADM-0007   [[__________]]  Admin        Active",
+  "body": "ID         NAME            DEPARTMENT   STATUS\nEMP-2200   G. Kash         Executive    Departed 2019-12\nEMP-2201   M. Alvarez      Systems      Active\nEMP-2202   T. Okafor       Mapping      Active\nEMP-2203   L. Brandt       Docs         Active\nEMP-2204   S. Whitlock     QA           Active\nEMP-2205   D. Hartmann     Field Test   Active\nEMP-2206   P. Nasser       Field Test   Transferred\nEMP-2208   K. Lindqvist    Admin        Active\nEMP-2209   J. Moreau       Build        Active\nEMP-2210   A. Castellan    Security     Active\nADM-0007   [[__________]]  Admin        Active",
   "related": [
    "DOC-LOG-01"
-  ]
+  ],
+  "meta": "LAST MODIFIED 2019-10-23 08:22\nMODIFIED BY ADM-0007 (R. HOLM)"
  },
  {
   "id": "EMP-2207",
@@ -476,7 +481,47 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
   "related": [
    "DOC-DB-DIR",
    "DOC-LOG-01"
-  ]
+  ],
+  "meta": "CREATED 2018-04-02\nLAST MODIFIED 2019-10-22 11:46"
+ },
+ {
+  "id": "DOC-MSG-2207",
+  "section": "database",
+  "template": "comm",
+  "title": "Internal message: EMP-2207 to EMP-2208",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-MSG-2207"
+   ],
+   [
+    "Sender",
+    "EMP-2207"
+   ],
+   [
+    "Recipient",
+    "EMP-2208"
+   ],
+   [
+    "Date",
+    "2019-10-22 18:03"
+   ],
+   [
+    "Recovery status",
+    "COMPLETE"
+   ]
+  ],
+  "body": "They pulled my access an hour ago. The 14 are not staff, K. I checked the devices against the roster twice. If you still have your local copy of the build 4613 logs, keep it somewhere that is not here.\n\nTell Giyo the test at tile 14 was not the test we planned.",
+  "needs": "p03",
+  "denyMsg": "Restricted message. Locked to holders of the first archive credential.",
+  "related": [
+   "EMP-2207"
+  ],
+  "meta": "SENT 2019-10-22 18:03\nDELETED FROM LIVE SYSTEM 2019-10-23 08:41\nRECOVERED FROM BACKUP"
  },
  {
   "id": "DOC-LOG-01",
@@ -503,14 +548,115 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
   ],
   "body": "PROJECT FREEZE: 2019-10-15 18:00. After the freeze, document changes require an approved change ticket.\nAPPROVED TICKETS: CHG-1140 -> REF-88190 | CHG-1152 -> REF-88204\n\nTIMESTAMP            SYSTEM    USER       EVENT             STATUS  REF\n2019-10-09 14:02:11  WP-DOCS   EMP-2205   CREATE DOC-FT-07  OK      REF-88101\n2019-10-15 18:00:00  WP-DOCS   SYSTEM     FREEZE PROJECT    OK      REF-88150\n2019-10-16 03:12:44  WP-DOCS   BUILD-SVC  MODIFY DOC-FT-07  OK      REF-88190\n2019-10-17 10:31:05  WP-DOCS   EMP-2203   MODIFY DOC-REL-2  OK      REF-88204\n2019-10-19 02:14:09  WP-DOCS   ADM-0007   MODIFY DOC-FT-07  OK      REF-88213\n2019-10-20 09:00:12  WP-DOCS   EMP-2210   READ   DOC-FT-07  OK      REF-88217\n2019-10-22 11:45:00  WP-ACL    ADM-0007   REVOKE EMP-2207   OK      REF-88231\n2019-10-23 08:20:31  WP-DIR    ADM-0007   DELETE EMP-2207   OK      REF-88236",
   "related": [
-   "DOC-DB-DIR"
+   "DOC-DB-DIR",
+   "DOC-PLAN-01"
+  ],
+  "meta": "EXPORT 2020-02-01\nROWS 8 OF 214"
+ },
+ {
+  "id": "DOC-PLAN-01",
+  "section": "database",
+  "template": "memo",
+  "title": "WAYPOINT project plan WP-PLAN-01 (approved)",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-PLAN-01"
+   ],
+   [
+    "Date",
+    "2018-03-12"
+   ],
+   [
+    "Author",
+    "G. Kash"
+   ],
+   [
+    "Subject",
+    "Approved project plan"
+   ],
+   [
+    "Classification",
+    "INTERNAL"
+   ]
+  ],
+  "body": "OBJECTIVE: an anonymised, tile-based index of public places for navigation research.\nCONSTRAINTS: field tests use staff devices only. Position data is reduced to tile level before storage. No individual movement trace may be retained.\n\nPHASE                       DELIVERABLE   GATE TICKET   DUE\nPH1 Index prototype         DOC-IDX-01    GATE-1101     2018-12\nPH2 Sync and offline        DOC-SYN-02    GATE-2204     2019-06\nPH3 Public-tile field test  DOC-FT-07     GATE-3317     2019-10\nPH4 Release                 DOC-REL-2     GATE-4420     2019-12\n\nFIELD-TEST HARNESS: PATHFINDER. CALIBRATION SITE: tile 14, a public site chosen for its stable reference. Every calibration site keeps one copy of its finding on site.\n\nAmendments to this plan require the signature of the author.",
+  "related": [
+   "DOC-LOG-01"
+  ],
+  "meta": "CREATED 2018-03-12\nLAST MODIFIED 2018-03-12\nREVISIONS 1\nTHE AMENDMENTS CLAUSE WAS NOT FOLLOWED LATER"
+ },
+ {
+  "id": "DOC-AR-05",
+  "section": "archive",
+  "template": "memo",
+  "title": "Amendment 3 to WP-PLAN-01 (damaged)",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-AR-05"
+   ],
+   [
+    "Date",
+    "[[__________]]"
+   ],
+   [
+    "Author",
+    "[[__________]]"
+   ],
+   [
+    "Subject",
+    "Amendment 3"
+   ]
+  ],
+  "body": "AMENDMENT 3 TO WP-PLAN-01\n\n1. SCOPE. This amendment replaces the CONSTRAINTS clause of the approved plan for Phase 3 only.\n2. REASON. Required by the sponsor under contract MRD-77.\n3. DELIVERY. Collected position records [[........................]]\n4. RETENTION. Position data from field-test devices [[........................]]\n5. DISCLOSURE. Records collected under this amendment [[........................]]\n6. PUBLIC STATEMENT. [[........................]]\n\nSIGNED: [[........................]]\n\nRecovered attachments: ATT-A to ATT-F.",
+  "related": [
+   "ATT-A",
+   "ATT-B",
+   "ATT-C",
+   "ATT-D",
+   "ATT-E",
+   "ATT-F"
+  ],
+  "meta": "CREATED 2019-09-30\nPAGES 2 OF 4 RECOVERED"
+ },
+ {
+  "id": "ATT-A",
+  "section": "archive",
+  "template": "memo",
+  "title": "Attachment fragment A",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "ATT-A"
+   ],
+   [
+    "Page",
+    "unnumbered"
+   ]
+  ],
+  "body": "...shall be delivered in raw form to the party named in contract MRD-77 at the close of each test session.",
+  "related": [
+   "DOC-AR-05"
   ]
  },
  {
-  "id": "DOC-DRAFT-05",
+  "id": "ATT-B",
   "section": "archive",
   "template": "memo",
-  "title": "[DRAFT] Source material for puzzle 5",
+  "title": "Attachment fragment B",
   "fields": [
    [
     "Organization",
@@ -518,20 +664,23 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    ],
    [
     "Document ID",
-    "DOC-DRAFT-05"
+    "ATT-B"
    ],
    [
-    "Status",
-    "PLACEHOLDER"
+    "Page",
+    "unnumbered"
    ]
   ],
-  "body": "Replace this record with the real content for puzzle 5 (Altered memo).\nDEV NOTE: the placeholder answer is PLACEHOLDER05."
+  "body": "...is not reduced to tile level before storage. Individual traces are retained for ninety (90) days.",
+  "related": [
+   "DOC-AR-05"
+  ]
  },
  {
-  "id": "DOC-DRAFT-06",
+  "id": "ATT-C",
   "section": "archive",
   "template": "memo",
-  "title": "[DRAFT] Source material for puzzle 6",
+  "title": "Attachment fragment C",
   "fields": [
    [
     "Organization",
@@ -539,20 +688,23 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    ],
    [
     "Document ID",
-    "DOC-DRAFT-06"
+    "ATT-C"
    ],
    [
-    "Status",
-    "PLACEHOLDER"
+    "Page",
+    "unnumbered"
    ]
   ],
-  "body": "Replace this record with the real content for puzzle 6 (Original timeline).\nDEV NOTE: the placeholder answer is PLACEHOLDER06."
+  "body": "...are tagged LOC-REF and kept out of the approved dataset. Staff are not to be informed. Position fields of LOC-REF records are stored digit-for-letter using the harness name: 0 is its first letter, 1 is its second, and so on.",
+  "related": [
+   "DOC-AR-05"
+  ]
  },
  {
-  "id": "DOC-DRAFT-07",
+  "id": "ATT-D",
   "section": "archive",
   "template": "memo",
-  "title": "[DRAFT] Source material for puzzle 7",
+  "title": "Attachment fragment D",
   "fields": [
    [
     "Organization",
@@ -560,20 +712,180 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    ],
    [
     "Document ID",
-    "DOC-DRAFT-07"
+    "ATT-D"
    ],
    [
-    "Status",
-    "PLACEHOLDER"
+    "Page",
+    "unnumbered"
    ]
   ],
-  "body": "Replace this record with the real content for puzzle 7 (Recovered communication).\nDEV NOTE: the placeholder answer is PLACEHOLDER07."
+  "body": "...Any later discontinuation of the project is to be explained publicly as a budget restructuring.\nSigned R. Holm.",
+  "related": [
+   "DOC-AR-05"
+  ]
  },
  {
-  "id": "DOC-DRAFT-08",
+  "id": "ATT-E",
+  "section": "archive",
+  "template": "memo",
+  "title": "Attachment fragment E",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "ATT-E"
+   ],
+   [
+    "Page",
+    "unnumbered"
+   ]
+  ],
+  "body": "...shall be delivered in anonymised form to the Phase 1 sponsor under contract NGL-12 at each phase gate.",
+  "related": [
+   "DOC-AR-05"
+  ]
+ },
+ {
+  "id": "ATT-F",
+  "section": "archive",
+  "template": "memo",
+  "title": "Attachment F: contract register extract",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "ATT-F"
+   ],
+   [
+    "Page",
+    "unnumbered"
+   ]
+  ],
+  "body": "NGL-12   NORTHGATE LABS      anonymised index licence (Phase 1)\nMRD-77   MERIDIAN HOLDINGS   raw location data licence (Phase 3)",
+  "related": [
+   "DOC-AR-05"
+  ]
+ },
+ {
+  "id": "DOC-MTG-01",
+  "section": "archive",
+  "template": "memo",
+  "title": "Minutes: emergency review meeting",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-MTG-01"
+   ],
+   [
+    "Date",
+    "2019-10-14"
+   ],
+   [
+    "Subject",
+    "Review of IR-0415 and authorization of CB-1014"
+   ]
+  ],
+  "body": "Present: R. Holm (chair), K. Lindqvist (minutes). Absent: G. Kash (travelling).\n\nITEM 1. Review of IR-0415 (reopened). Finding: the records are a test artefact, not a defect.\nITEM 2. Resolution: change batch CB-1014 is authorised to correct the field-test records and release history.\nITEM 3. The reporter's access is to be reviewed.",
+  "related": [
+   "DOC-MSG-04",
+   "DOC-LOG-01"
+  ],
+  "meta": "CREATED 2019-10-24 03:40\nCREATED BY ADM-0007\nREVISIONS 1"
+ },
+ {
+  "id": "DOC-MSG-04",
+  "section": "archive",
+  "template": "comm",
+  "title": "Internal message: ADM-0007 to EMP-2209",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-MSG-04"
+   ],
+   [
+    "Sender",
+    "ADM-0007 (R. Holm)"
+   ],
+   [
+    "Recipient",
+    "EMP-2209"
+   ],
+   [
+    "Date",
+    "2019-10-18 22:40"
+   ],
+   [
+    "Recovery status",
+    "COMPLETE"
+   ]
+  ],
+  "body": "Give me write access to WP-DOCS tonight. I will run change batch CB-1019 myself, on my own authority. Tickets will follow. Do not copy Kash.\n\nR. Holm",
+  "related": [
+   "DOC-MTG-01",
+   "DOC-LOG-01"
+  ],
+  "meta": "SENT 2019-10-18 22:40\nDELIVERY CONFIRMED EMP-2209"
+ },
+ {
+  "id": "DOC-COMM-07",
+  "section": "archive",
+  "template": "comm",
+  "title": "Recovered communication (encoded)",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-COMM-07"
+   ],
+   [
+    "Sender",
+    "EMP-2208"
+   ],
+   [
+    "Recipient",
+    "EMP-2200"
+   ],
+   [
+    "Date",
+    "2019-11-03"
+   ],
+   [
+    "Subject",
+    "RE: 14"
+   ],
+   [
+    "Recovery status",
+    "PARTIAL"
+   ]
+  ],
+  "body": "TH GSJSB KOG GDZWH TFCA HVS OFQVWJS CB VCZAG CFRSF. YOGV VCZRG HVS CFWUWBOZ TWBRWBU. FSQCJSFM FSTSFSBQS TH07.",
+  "related": [
+   "IR-0409"
+  ],
+  "meta": "SENT VIA EXTERNAL RELAY\nBODY STORED IN SUBSTITUTED FORM"
+ },
+ {
+  "id": "DOC-RC-IDX",
   "section": "recovery",
   "template": "memo",
-  "title": "[DRAFT] Source material for puzzle 8",
+  "title": "Case reconstruction brief",
   "fields": [
    [
     "Organization",
@@ -581,14 +893,15 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    ],
    [
     "Document ID",
-    "DOC-DRAFT-08"
+    "DOC-RC-IDX"
    ],
    [
     "Status",
-    "PLACEHOLDER"
+    "OPEN"
    ]
   ],
-  "body": "Replace this record with the real content for puzzle 8 (Reconstruction).\nDEV NOTE: the placeholder answer is PLACEHOLDER08."
+  "body": "Six findings close this case: the release removed from the public record, the reporter, the person who authorized the changes, the batch they used, the reference of the record that was split off, and the party that received the raw data. The terminal accepts a filed conclusion: CONCLUDE.",
+  "classification": "LIMITED"
  },
  {
   "id": "DOC-RC-REP",
@@ -605,19 +918,23 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "DOC-RC-REP"
    ],
    [
+    "Case",
+    "WP-0194"
+   ],
+   [
     "Status",
-    "PLACEHOLDER"
+    "CLOSED"
    ]
   ],
-  "body": "[DRAFT] Confirms that the cancellation explanation was falsified. Written in Phase 4.",
+  "body": "FINDING: WAYPOINT was not discontinued for budget reasons. It was shut down to conceal a breach of its own approved plan.\n\n1. THE PLAN. WP-PLAN-01 (DOC-PLAN-01) required staff-only devices, tile-level data and no retained individual traces.\n2. THE CHANGE. Amendment 3 (DOC-AR-05), signed by R. Holm (ADM-0007) alone, kept raw traces for 90 days and delivered them to MERIDIAN HOLDINGS under contract MRD-77. The records were tagged LOC-REF and kept out of the approved dataset. Staff and the founder were not told.\n3. THE INCIDENT. Build 4613 (v0.7.3-FT, 2019-10-09) ran the LOC-REF layer at calibration tile 14. It captured 14 traces from members of the public, not staff. R. Vance (EMP-2207) reported it in IR-0409, IR-0412, IR-0415 and IR-0411.\n4. THE RESPONSE. Holm authorized change batch CB-1019 on 2019-10-18 (DOC-MSG-04) and edited DOC-FT-07 at 02:14 on 2019-10-19 with no ticket (REF-88213). Vance's access was revoked on 2019-10-22 (AR-7731) and his directory entry deleted. A review meeting was backdated to 2019-10-14 (DOC-MTG-01, created 2019-10-24) so CB-1019 would look pre-approved. It cites CB-1014 and a report that did not exist yet.\n5. THE COVER. v0.7.3-FT was removed from the public release history. The v0.8.0 note was rewritten from 'shutdown ordered by administration' to 'budget restructuring', as ordered in Amendment 3. FT-07, the finding itself, was split from the archive (DOC-COMM-07).\n6. THE SURVIVORS. K. Lindqvist (EMP-2208) kept copies of the records. G. Kash kept the original finding and left it at the calibration site, as the plan required.\n\nREFERENCES: comparable cases include the 2010 street-mapping capture of wireless data and later reporting on the resale of phone location traces.\n\nSTATUS: the official explanation is false.",
   "needs": "p08",
-  "classification": "RESTRICTED"
+  "classification": "CLOSED"
  },
  {
   "id": "DOC-RC-FT",
   "section": "recovery",
   "template": "comm",
-  "title": "Recovered field-test document WP-FT-0194",
+  "title": "Recovered field-test document DOC-FT-07 (original)",
   "fields": [
    [
     "Organization",
@@ -629,16 +946,17 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    ],
    [
     "Sender",
-    "[[__________]]"
+    "EMP-2200 (G. Kash)"
    ],
    [
     "Recovery status",
     "RECOVERED"
    ]
   ],
-  "body": "[DRAFT] Field-test conclusion goes here.\n\nREFERENCE POSITION (PLACEHOLDER)\nN 00 00.000   E 000 00.000\n\nThe geographical puzzle that derives the real position from story clues is written in Phase 5. When the cache is found, submit its verification code in the RECOVERY section.\nDEV NOTE: the placeholder code is PLACEHOLDER09.",
+  "body": "FIELD-TEST CONCLUSION. Build 4613 retained the raw movement of 14 members of the public at calibration tile 14. None were staff. None agreed to it. The plan forbade it. I did not know of Amendment 3 until Lindqvist showed me, and by then the records were being rewritten.\n\nI could not stop the shutdown. I could stop the finding from vanishing. The original is kept at tile 14, as every calibration copy is: where the test began.\n\nLOC-REF 14\nN  HD.FTRAIE\nW  ATT.ATENPA\n\nPositions are stored as the harness stores them. Tile 14 is marked by a steel upright beside running water. What I left is small, and it clings to steel. Take nothing. Sign the slip. A phrase is written on it: enter it to close the case.\n\nG. Kash",
   "needs": "p08",
-  "classification": "RESTRICTED"
+  "classification": "CLOSED",
+  "meta": "CREATED 2019-10-20\nAUTHOR EMP-2200\nORIGINAL, NEVER MODIFIED"
  }
 ]</script>
 <script type="application/json" id="data-puzzles">{
@@ -662,7 +980,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "id": "database",
    "name": "DATABASE",
    "requires": [],
-   "blurb": "Employee directory, access logs and administrative records. Some entries are restricted."
+   "blurb": "Employee directory, access logs, project plan and internal messages. Some entries are restricted."
   },
   {
    "id": "archive",
@@ -671,7 +989,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "p03",
     "p04"
    ],
-   "blurb": "Deleted documents, meetings and recovered attachments.",
+   "blurb": "Deleted documents, meeting records and recovered attachments.",
    "hint": "Two separate evidence credentials from the DATABASE are required."
   },
   {
@@ -693,30 +1011,30 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "title": "Version discrepancy",
    "prompt": "Compare the official and recovered release histories. One release was removed from the public record. Submit its credential (version tag and build number).",
    "reward": "BUG TRACKER ACCESS GRANTED",
+   "hints": [
+    "Ledgers agree until someone needs them not to.",
+    "Count the entries before you read them."
+   ],
+   "after": ">> TRACKER INDEX MOUNTED.",
    "answers": [
     "9026acdb988a1b46768fe3ea037c9cf45d3e0023fcb81f9a4458eeceb80fa975",
     "a96d3622b2776adfcf7e6a7c0c9753d36bf7a44465baa1d7e34df95a2689ace2"
-   ],
-   "hints": [
-    "The two histories do not list the same number of releases.",
-    "Compare line by line. Some date and wording changes are decoys; look for a whole entry that is missing.",
-    "The missing entry is a field-test build from October 2019. Use its full version tag, then its build number."
    ]
   },
   {
    "id": "p02",
    "section": "bugtracker",
    "title": "Incident chronology",
-   "prompt": "Order the four incident reports by when events actually happened, not by their administrative timestamps. Read the ARCHIVE TAGS in that order, as that is the REPORTER'S EMPLOYEE INDENTIFIER and submit it.",
+   "prompt": "Order the four incident reports by when events actually happened, not by their administrative timestamps. Read the ARCHIVE TAGS in that order, as that is the REPORTER'S EMPLOYEE IDENTIFIER, and submit it.",
    "reward": "EMPLOYEE IDENTIFIER RECOVERED",
+   "hints": [
+    "A stamp tells you when a clerk touched a page, not when the thing happened.",
+    "Every report leans on one that came before. Begin with the one that leans on none."
+   ],
+   "after": ">> REPORTER IDENTIFIED. THE DIRECTORY MAY NOT AGREE.",
    "answers": [
     "5281a297d8faa5c553d3b8a9ad23903bb9de7ea168dfc6d016b4f00e21703e4c",
     "2d898d581386c9ccbeb8ed018db6c17c5fd585b88c22fae9c38a9b5562a07981"
-   ],
-   "hints": [
-    "Not every timestamp represents the creation of a report.",
-    "Each description mentions dates of field-test sessions and earlier reports. Use those, and compare them with the administrative stamps.",
-    "Start with the report that refers to no earlier report. Each later report builds on one before it."
    ]
   },
   {
@@ -725,104 +1043,154 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "title": "The missing employee",
    "prompt": "An employee named in the incident reports is absent from the current directory. Retrieve the historical record and submit the access revocation ticket reference.",
    "reward": "ARCHIVE CREDENTIAL 1 OF 2 ISSUED",
+   "hints": [
+    "A sequence with a hole in it is a sentence with a word missing.",
+    "Some doors open from the terminal that are not painted on the wall."
+   ],
+   "after": ">> NOTE: THE ARCHIVE NEEDS A SECOND, SEPARATE CREDENTIAL FROM THE DATABASE.",
    "answers": [
     "b6ced1a49cda45d513ea19b27561e8537499b8be07657ebd4c1e87f7e5206085"
-   ],
-   "hints": [
-    "Compare the directory's ID sequence with the identifier you recovered.",
-    "Historical records open by ID once you hold the identifier. Use OPEN in the terminal or the ID lookup in the sidebar.",
-    "The record names a ticket for the revocation. The format is AR- followed by four digits."
    ]
   },
   {
    "id": "p04",
    "section": "database",
-   "title": "Access logs",
-   "prompt": "Find the document modification made after the project freeze that has no approved change ticket. Submit its reference number.",
+   "title": "The project plan",
+   "prompt": "One edit after the project freeze has no approved change ticket. Find which document it altered, then find that document in the approved project plan. Submit the gate ticket of its phase.",
    "reward": "ARCHIVE CREDENTIAL 2 OF 2 ISSUED",
-   "answers": [
-    "a8314aff19c5247bb142e2106b53d2e2cb11dabdb841e810094e7dd8e3dea1a6",
-    "4670f5bb683f6ce05992c42616a3b7eb096a45bebc92e64b089219204c410cde"
-   ],
    "hints": [
-    "The log header explains what must exist after the freeze.",
-    "List every MODIFY event after the freeze, then match each reference against the approved tickets.",
-    "Only one post-freeze modification is not covered by a ticket. Note who made it, and when."
+    "After the lock came down, only a ticket could open it. One door was opened without a key.",
+    "What was changed was promised to someone in the plan. Find whose promise it was."
+   ],
+   "after": ">> PLAN CROSS-REFERENCED. COMPARE WHAT WAS PROMISED WITH WHAT WAS DONE.",
+   "answers": [
+    "4f665b2e630ff23ff2a914e2e353b7c2552a12655cfff9e0996f7ba6f348e536",
+    "f138cb50f017bd512b39511ebcea4f331a1a22516a6cdf0cfdd6200c448691ff"
    ]
   },
   {
    "id": "p05",
    "section": "archive",
-   "title": "Altered memo",
-   "prompt": "[DRAFT] Prompt for puzzle 5. Placeholder answer: PLACEHOLDER05.",
-   "reward": "PUZZLE 5 EVIDENCE RECOVERED",
-   "answers": [
-    "f60510b2e2bfef6052d0680a9857b97b87cbe0f8cd62667ec695110ca95cac46"
-   ],
+   "title": "The altered memo",
+   "prompt": "Amendment 3 to the project plan is damaged. Match the recovered attachment fragments to the gaps. Who was to receive the raw records? Submit the party's name.",
+   "reward": "EVIDENCE OF INTENTIONAL COVER-UP RECOVERED",
    "hints": [
-    "[DRAFT] Direction.",
-    "[DRAFT] Method.",
-    "[DRAFT] Near solution."
+    "A torn page still remembers the shape of its edges.",
+    "A name that is never written can still be reached through the contract that carries it."
+   ],
+   "after": ">> AMENDMENT 3 RECONSTRUCTED. THE OFFICIAL EXPLANATION WAS FABRICATED.",
+   "answers": [
+    "3fcc0fc62720ed95d92fc36bc8f7ab5001817fdda6d926136715937fcf9b41ab",
+    "ca0babda7009ffe3a3c360947fb8a6699643d7d9446a61ce383bb9c2eef05d19"
    ]
   },
   {
    "id": "p06",
    "section": "archive",
-   "title": "Original timeline",
-   "prompt": "[DRAFT] Prompt for puzzle 6. Placeholder answer: PLACEHOLDER06.",
-   "reward": "PUZZLE 6 EVIDENCE RECOVERED",
-   "answers": [
-    "8448254d481866917b35814cc2120c42868a59ed558ccdb8385f57cfcb5393bc"
-   ],
+   "title": "The original timeline",
+   "prompt": "Two records claim to authorize the changes to the field-test records, and they cite different batch identifiers. Decide which authorization is genuine and submit its batch identifier.",
+   "reward": "AUTHORIZATION IDENTIFIER RECOVERED",
    "hints": [
-    "[DRAFT] Direction.",
-    "[DRAFT] Method.",
-    "[DRAFT] Near solution."
+    "A meeting cannot discuss a letter that has not yet been written.",
+    "Paper can claim any date. Metadata is rarely so vain."
+   ],
+   "after": ">> AUTHORIZATION TRACED. THE REVIEW MEETING DID NOT HAPPEN WHEN IT CLAIMS.",
+   "answers": [
+    "54636b7ca68b1fee9f471e337d1c26cc9c47236e2131a5d9eaa23325c4834230",
+    "2377e3ebcf601f831ae973891477abf8665244927ddaedc3cd28c3eb2723e224"
    ]
   },
   {
    "id": "p07",
    "section": "archive",
    "title": "Recovered communication",
-   "prompt": "[DRAFT] Prompt for puzzle 7. Placeholder answer: PLACEHOLDER07.",
-   "reward": "PUZZLE 7 EVIDENCE RECOVERED",
-   "answers": [
-    "ccbfc070fff3e9127c4f474b6b58897a57575a04bd2561e349e2f776269d998f"
-   ],
+   "prompt": "A recovered message from the administrative office is encoded. Work out the method from what you already hold, decode it, and submit the recovery reference it gives.",
+   "reward": "FINAL RECOVERY REFERENCE RECOVERED",
    "hints": [
-    "[DRAFT] Direction.",
-    "[DRAFT] Method.",
-    "[DRAFT] Near solution."
+    "Subjects are rarely just subjects.",
+    "Count what first went wrong, then turn the alphabet back by that much."
+   ],
+   "after": ">> FT-07 WAS SEPARATED FROM THE ARCHIVE ON PURPOSE.",
+   "answers": [
+    "1ccc4eb98d0052cbfd53a497e3fb0412b46abaf6aee2af60caa2c1cc1e4787f8",
+    "55b7943aadc9d10c5d53d5d9dee4fd64f5d0d98a9b16d13460a7118e328cc034"
    ]
   },
   {
    "id": "p08",
    "section": "recovery",
    "title": "Reconstruction",
-   "prompt": "[DRAFT] Prompt for puzzle 8. Placeholder answer: PLACEHOLDER08.",
-   "reward": "PUZZLE 8 EVIDENCE RECOVERED",
-   "answers": [
-    "1f0f28e1b165eff73065ae47046e5a64999101f643a84038a71b746912f1e4e3"
-   ],
+   "prompt": "File your conclusion. Every finding must match the record. In the terminal: CONCLUDE build employee surname batch ref client.",
+   "reward": "CASE CONCLUSION FILED",
    "hints": [
-    "[DRAFT] Direction.",
-    "[DRAFT] Method.",
-    "[DRAFT] Near solution."
+    "The case has six threads. Pull each one to its end.",
+    "Every answer you need has been written down once already."
+   ],
+   "after": ">> CASE FILE CLOSED. FINAL REPORT AND RECOVERED DOCUMENT RELEASED.",
+   "multi": [
+    {
+     "key": "build",
+     "label": "Build number removed from the public history",
+     "answers": [
+      "ff4e2185e75711f0c3cbc12177d7e78aa8c6f16e5c40c2ec35928869edf06070",
+      "f03752a91862cdbf364eb6ecc1e7ce9de113dc54cce9ea30cf6b8a08cc429245"
+     ]
+    },
+    {
+     "key": "employee",
+     "label": "Reporter employee ID",
+     "answers": [
+      "e7af442e419dbb393d9c790cc416b454a411a6a846263a1b2f0a59811c167c61",
+      "228e4103cf0c377259673decd3964b9c7c98201f6bdf38623bafdd52e591e50a"
+     ]
+    },
+    {
+     "key": "surname",
+     "label": "Surname of the person who authorized the changes",
+     "answers": [
+      "e6834dcfb885f4347e6365735d4edf8f9dbc7e57cbcc64f4f710099126471197"
+     ]
+    },
+    {
+     "key": "batch",
+     "label": "Authorized change batch ID",
+     "answers": [
+      "93eeb6f3c672703ee659af82b7ffb212bb0fafa7fa1e3f742799fbcbf16ed536",
+      "32ead6ca84ce0e3e8cbb577322d191366e898f82a928d3688e1d9db879c10c26"
+     ]
+    },
+    {
+     "key": "ref",
+     "label": "Recovery reference of the split-off record",
+     "answers": [
+      "25f37bbcd297702db1c76e33062eb98ffac6513e62969be8486c2a6e2cea429e",
+      "ecdaf3d815b668733cec7998c7f560e09851afebdb03eb8dd033412cb8ac777b"
+     ]
+    },
+    {
+     "key": "client",
+     "label": "Party that received the raw records",
+     "answers": [
+      "f33a1869696771bb30f96f0b8b41fcc1f54136072a7750ea25c4d49066d56563",
+      "211ff6e0abe9c58c73650820f14e6c2f69322c36ca4d6916560672153c38da84"
+     ]
+    }
    ]
   },
   {
    "id": "p09",
    "section": "recovery",
    "title": "Final recovery",
-   "prompt": "Use the recovered field-test document to find the physical cache. Submit the cache verification code. [DRAFT: placeholder code is PLACEHOLDER09]",
+   "prompt": "The recovered field-test document says where the original finding was left. Reach it, and enter the phrase on the slip.",
    "reward": "CASE WP-0194 RESOLVED",
-   "answers": [
-    "bac6c677184abe79c027b891753b81af2b7ace5d1283b3331747b4ffeeccf6c9"
-   ],
    "hints": [
-    "[DRAFT] Direction.",
-    "[DRAFT] Method.",
-    "[DRAFT] Near solution."
+    "Numbers wear letters when they do not want to be searched for.",
+    "The first test was calibrated beside moving water. Take nothing. Leave your mark."
+   ],
+   "after": ">> INVESTIGATION COMPLETE. CASE WP-0194: RESOLVED.",
+   "answers": [
+    "7f8b0be19dce89df5b43744470e9d899641457ecfee60228f7632e38bbffafa0",
+    "f5be6d9a86c044b7a4765b0e96bbc6ce66bf96987b77baee41d4934b1a6182aa"
    ]
   }
  ]
@@ -841,21 +1209,25 @@ async function sha(t) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-async function check(puzzle, answer) {
+async function check(puzzle, answer, i) {
   const a = norm(answer);
   if (!a) return false;
-  return puzzle.answers.includes(await sha(`WP0194:${puzzle.id}:${a}`));
+  const list = i === undefined ? puzzle.answers : puzzle.multi[i].answers;
+  return list.includes(await sha(`WP0194:${puzzle.id}${i === undefined ? '' : '.' + i}:${a}`));
 }
 
 // Fictional terminal. It only calls the small API that app.js passes in: no real commands, no network.
 function initTerminal(api) {
   const out = document.getElementById('term-out'), inp = document.getElementById('term-in');
   const print = (t, c = '') => { const d = document.createElement('div'); d.className = c; d.textContent = t; out.append(d); out.scrollTop = out.scrollHeight; };
-  const banner = () => print(`ASTERION ARCHIVE TERMINAL\nBUILD 4.19.2\n\nUSER: GUEST_0194\nACCESS LEVEL: ${api.level()}\n\nTYPE HELP FOR AVAILABLE COMMANDS.\n`);
+  const banner = () => print(`ASTERION ARCHIVE TERMINAL\nBUILD 4.19.2\n\nUSER: GUEST_0194\nACCESS LEVEL: ${api.level()}\nPREVIOUS SESSION: GUEST_0187 | 2020-01-30 23:58 | TERMINATED ABNORMALLY\n\nTYPE HELP FOR AVAILABLE COMMANDS.\n`);
   banner();
   const cmds = {
-    HELP: () => 'HELP     list commands\nSTATUS   investigation status\nDIR [x]  list sections, or records in section x\nSEARCH q search accessible titles and IDs\nOPEN id  open a record\nACCESS   enter a credential (ACCESS <credential>)\nHISTORY  previously opened records\nCLEAR    clear the screen',
+    HELP: () => 'HELP     list commands\nSTATUS   investigation and clearance progress\nDIR [x]  list sections, or records in section x\nSEARCH q search accessible titles and IDs\nOPEN id  open a record\nACCESS   enter a credential (ACCESS <credential>)\nHISTORY  previously opened records\nCLEAR    clear the screen\nCONCLUDE file the final case conclusion (recovery)\n\nREVIEWER UTILITIES\nTRACE id         recovered record metadata\nDECODE m text    convert text using a named method',
     STATUS: () => api.status(),
+    TRACE: a => a ? api.trace(a) : 'USAGE: TRACE <record id>',
+    DECODE: a => { const [m, ...t] = a.split(/\s+/); return t.length ? api.decode(m, t.join(' ')) : 'USAGE: DECODE <method> <text>'; },
+    CONCLUDE: async a => await api.conclude(a),
     DIR: a => api.dir(a),
     SEARCH: a => a ? api.search(a) : 'USAGE: SEARCH <text>',
     OPEN: a => a ? api.open(a) : 'USAGE: OPEN <record id>',
@@ -871,8 +1243,9 @@ function initTerminal(api) {
     const [c, ...r] = line.split(/\s+/), f = cmds[c.toUpperCase()];
     if (!f) return print('UNKNOWN COMMAND. TYPE HELP.', 'err');
     const res = await f(r.join(' '));
-    if (res) print(res, /DENIED|REJECTED|NO SUCH|NO MATCH/.test(res) ? 'err' : '');
+    if (res) print(res, /^ACCEPTED/.test(res) ? 'ok' : /DENIED|REJECTED|NO SUCH|NO MATCH|NOT RECOGNISED|SEPARATED|OFFLINE/.test(res) ? 'err' : '');
   });
+  return print;
 }
 
 
@@ -880,7 +1253,14 @@ const $ = s => document.querySelector(s), main = $('#main');
 const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const fmt = t => esc(t).replace(/\[\[(.+?)\]\]/g, '<span class="redact">$1</span>'); // [[text]] = redaction bar
 const TPL = { memo: 'INTERNAL MEMORANDUM', incident: 'INCIDENT REPORT', log: 'SYSTEM LOG', employee: 'EMPLOYEE RECORD', comm: 'RECOVERED COMMUNICATION', release: 'RELEASE RECORD' };
-let D = [], SEC = [], PZ = [], S = load();
+let D = [], SEC = [], PZ = [], S = load(), tp = () => {};
+const GHOST = { 'DOC-FT-07': 'RECORD SEPARATED FROM ARCHIVE INDEX. NO COPY HELD IN THIS SYSTEM.', 'DOC-REL-2': 'RECORD ARCHIVED OFFLINE. REVISIONS: 2.', 'DOC-IDX-01': 'RECORD ARCHIVED OFFLINE.', 'DOC-SYN-02': 'RECORD ARCHIVED OFFLINE.' };
+function decode(m, t) {
+  const M = m.toUpperCase(), r = /^ROT(\d{1,2})$/.exec(M);
+  if (r) { const k = +r[1] % 26; return t.replace(/[a-z]/gi, c => { const b = c <= 'Z' ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b - k + 26) % 26 + b); }); }
+  if (/^[A-Z]{10}$/.test(M) && new Set(M).size === 10) return t.toUpperCase().replace(/[A-Z]/g, c => M.includes(c) ? M.indexOf(c) : c);
+  return 'METHOD NOT RECOGNISED';
+}
 
 const sec = id => SEC.find(s => s.id === id);
 const isOpen = s => s.requires.every(r => S.solved[r]);
@@ -903,36 +1283,42 @@ function typeInto(el, text) {
 
 /* ---------- puzzle logic ---------- */
 function solve(p) {
-  const before = SEC.filter(isOpen).map(s => s.id);
+  const bSec = SEC.filter(isOpen).map(s => s.id), bDocs = D.filter(accessible).map(d => d.id);
   S.solved[p.id] = 1; S.creds.push(p.reward); save(S);
-  const opened = SEC.filter(s => isOpen(s) && !before.includes(s.id)).map(s => s.name);
-  renderSide(); route();
-  const msg = `ACCEPTED: ${p.reward}` + (opened.length ? ` | SECTION UNLOCKED: ${opened.join(', ')}` : '');
-  toast(msg); return msg;
+  const opened = SEC.filter(s => isOpen(s) && !bSec.includes(s.id)), nd = D.filter(d => accessible(d) && !bDocs.includes(d.id));
+  const lines = [`ACCEPTED: ${p.reward}`];
+  opened.forEach(s => lines.push(`>> SECTION UNLOCKED: ${s.name}`));
+  nd.filter(d => !d.hideId).forEach(d => lines.push(`>> NEW RECORD INDEXED: ${d.id}`));
+  if (nd.some(d => d.hideId)) lines.push('>> A RESTRICTED RECORD IS NOW READABLE');
+  SEC.filter(s => !isOpen(s) && s.requires.includes(p.id)).forEach(s => lines.push(`>> ${s.name}: ${s.requires.filter(r => S.solved[r]).length}/${s.requires.length} evidence credentials held`));
+  if (p.after) lines.push(p.after);
+  renderSide(); route(); toast(lines[0]);
+  return lines.join('\n');
 }
 async function tryCred(text) { // tries every unsolved puzzle in an unlocked section
-  for (const p of PZ) if (!S.solved[p.id] && isOpen(sec(p.section)) && await check(p, text)) return solve(p);
+  for (const p of PZ) if (!p.multi && !S.solved[p.id] && isOpen(sec(p.section)) && await check(p, text)) return solve(p);
   return 'CREDENTIAL REJECTED';
 }
 
 /* ---------- views ---------- */
 function home() {
   main.innerHTML = `<div class="doc"><pre class="boot" id="boot"></pre>
-  <p>You, a geocaching detective, have obtained a partial recovery of the WAYPOINT project records. The official listed history says the project ended due to bankruptcy. The documents that were found says differently.</p>
+  <p>You, a geocaching detective, have obtained a partial recovery of the WAYPOINT project records. The official history says the project ended in a budget restructuring. The documents that were found say differently.</p>
   <p>Start with the <a href="#/s/changelog">CHANGELOG</a> and read the public case overview. Compare documents against each other. Open the terminal (top right) for search and direct record access.</p></div>`;
   typeInto($('#boot'), `ASTERION SOFTWARE\nINTERNAL RECORDS DIVISION\n\nWAYPOINT INVESTIGATION ARCHIVE\nCASE: WP-0194\nARCHIVE STATUS: ${S.solved.p09 ? 'RECOVERED' : 'PARTIALLY RECOVERED'}\nACCESS LEVEL: ${level()}`);
 }
 function denied(s, d) {
   const need = s.requires.filter(r => !S.solved[r]).length;
-  main.innerHTML = `<div class="doc denied"><h2>ACCESS DENIED</h2><p>${d ? esc(d.denyMsg || 'This record is restricted.') : `${esc(s.name)} is restricted. ${need} evidence credential${need === 1 ? '' : 's'} still required.`}</p><p class="muted">${d ? '' : esc(s.hint || '')}</p></div>`;
+  main.innerHTML = `<div class="doc denied"><h2>ACCESS DENIED</h2><p>${d ? esc(d.denyMsg || 'This record is restricted.') : `${esc(s.name)} is restricted. ${s.requires.length - need}/${s.requires.length} evidence credentials held.`}</p><p class="muted">${d ? '' : esc(s.hint || '')}</p></div>`;
 }
 function pcard(p) {
-  const h = S.hints[p.id] || 0, n = p.id.replace('p', '');
+  const h = S.hints[p.id] || 0, n = p.id.replace('p', ''), max = p.hints.length;
   if (S.solved[p.id]) return `<div class="pz ok"><h3>PUZZLE ${n}: ${esc(p.title)}</h3><p>SOLVED. ${esc(p.reward)}</p></div>`;
+  const ins = (p.multi || [{ label: '' }]).map((m, i) => `<label class="fld">${esc(m.label)}<input aria-label="${esc(m.label || 'Answer for puzzle ' + n)}" placeholder="Enter your finding" autocomplete="off" spellcheck="false"></label>`).join('');
   return `<div class="pz" data-p="${p.id}"><h3>PUZZLE ${n}: ${esc(p.title)}</h3><p>${fmt(p.prompt)}</p>
-  <form class="ans"><input aria-label="Answer for puzzle ${n}" placeholder="Enter your finding" autocomplete="off" spellcheck="false"><button>SUBMIT</button></form><div class="msg" role="alert"></div>
+  <form class="ans">${ins}<button>SUBMIT</button></form><div class="msg" role="alert"></div>
   ${p.hints.slice(0, h).map((t, i) => `<div class="hint"><b>Hint ${i + 1}:</b> ${fmt(t)}</div>`).join('')}
-  ${h < 3 ? `<button type="button" data-hint="${p.id}">${h ? 'Next hint' : 'Need a hint?'}</button>` : ''}</div>`;
+  ${h < max ? `<button type="button" data-hint="${p.id}" data-max="${max}">${h ? 'Another hint' : 'Need a hint?'}</button>` : ''}</div>`;
 }
 function secView(id) {
   const s = sec(id); if (!s) return home();
@@ -961,7 +1347,7 @@ function route() {
 }
 function renderSide(cur) {
   const here = (location.hash.split('/')[2] || '');
-  $('#nav').innerHTML = SEC.map(s => { const st = status(s); return `<a href="#/s/${s.id}" class="${here === s.id ? 'cur' : ''}">${esc(s.name)}<small class="s-${st.replace(/ /g, '')}">${st}</small></a>`; }).join('');
+  $('#nav').innerHTML = SEC.map(s => { const st = status(s); return `<a href="#/s/${s.id}" class="${here === s.id ? 'cur' : ''}">${esc(s.name)}<small class="s-${st.replace(/ /g, '')}">${st}${st === 'RESTRICTED' && s.requires.length > 1 ? ' (' + s.requires.filter(r => S.solved[r]).length + '/' + s.requires.length + ')' : ''}</small></a>`; }).join('');
   $('#lvl').textContent = 'ACCESS: ' + level();
   $('#case').textContent = `CASE WP-0194\n${S.solved.p09 ? 'RESOLVED' : 'OPEN'} | ${Object.keys(S.solved).length}/${PZ.length} puzzles`;
   $('#case').style.whiteSpace = 'pre';
@@ -974,14 +1360,15 @@ function renderSide(cur) {
 /* ---------- events ---------- */
 main.addEventListener('submit', async e => {
   const card = e.target.closest('[data-p]'); if (!card) return; e.preventDefault();
-  const p = PZ.find(x => x.id === card.dataset.p), val = card.querySelector('input').value;
-  if (await check(p, val)) solve(p); else card.querySelector('.msg').textContent = 'Not accepted. Re-check the evidence, or use a hint.';
+  const p = PZ.find(x => x.id === card.dataset.p), ins = [...card.querySelectorAll('input')];
+  const ok = p.multi ? (await Promise.all(ins.map((x, i) => check(p, x.value, i)))).every(Boolean) : await check(p, ins[0].value);
+  if (ok) tp(solve(p), 'ok'); else card.querySelector('.msg').textContent = p.multi ? 'One or more findings do not match the record.' : 'Not accepted. Re-check the evidence.';
 });
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-hint]'); if (!b) return;
-  S.hints[b.dataset.hint] = Math.min(3, (S.hints[b.dataset.hint] || 0) + 1); save(S); route();
+  S.hints[b.dataset.hint] = Math.min(+b.dataset.max, (S.hints[b.dataset.hint] || 0) + 1); save(S); route();
 });
-$('#cred').addEventListener('submit', async e => { e.preventDefault(); const i = $('#cred-in'); if (!i.value.trim()) return; const r = await tryCred(i.value); if (r.startsWith('CRED')) toast(r); i.value = ''; });
+$('#cred').addEventListener('submit', async e => { e.preventDefault(); const i = $('#cred-in'); if (!i.value.trim()) return; const r = await tryCred(i.value); tp('> ACCESS ' + i.value); tp(r, r.startsWith('ACC') ? 'ok' : 'err'); if (r.startsWith('CRED')) toast(r); i.value = ''; });
 $('#lookup').addEventListener('submit', e => { e.preventDefault(); const i = $('#lk'), d = findDoc(i.value); if (d && (accessible(d) || !d.hideId)) location.hash = '#/d/' + d.id; else toast('NO SUCH RECORD'); i.value = ''; });
 $('#notes').addEventListener('input', e => { S.notes = e.target.value; save(S); });
 $('#reset').addEventListener('click', () => { if (confirm('Erase all investigation progress in this browser?')) { S = reset(); $('#notes').value = ''; location.hash = '#/home'; renderSide(); route(); } });
@@ -996,9 +1383,9 @@ addEventListener('hashchange', route);
     D = JSON.parse($('#data-docs').textContent); const pz = JSON.parse($('#data-puzzles').textContent); SEC = pz.sections; PZ = pz.puzzles;
   } catch (err) { main.innerHTML = '<div class="doc denied"><h2>ARCHIVE OFFLINE</h2><p>Embedded data could not be parsed.</p></div>'; return; }
   $('#notes').value = S.notes;
-  initTerminal({
+  tp = initTerminal({
     level,
-    status: () => `CASE WP-0194: ${S.solved.p09 ? 'RESOLVED' : 'OPEN'}\nACCESS LEVEL: ${level()}\nPUZZLES SOLVED: ${Object.keys(S.solved).length}/${PZ.length}\nRECORDS OPENED: ${S.discovered.length}`,
+    status: () => `CASE WP-0194: ${S.solved.p09 ? 'RESOLVED' : 'OPEN'}\nACCESS LEVEL: ${level()}\nPUZZLES SOLVED: ${Object.keys(S.solved).length}/${PZ.length}\nRECORDS OPENED: ${S.discovered.length}\n${SEC.filter(s => s.requires.length).map(s => `${s.name}: ${isOpen(s) ? 'UNLOCKED' : s.requires.filter(r => S.solved[r]).length + '/' + s.requires.length + ' CREDENTIALS HELD'}`).join('\n')}`,
     dir: a => {
       if (!a) return SEC.map(s => `${s.id.toUpperCase().padEnd(11)} ${status(s)}`).join('\n');
       const s = sec(a.toLowerCase()); if (!s) return 'NO SUCH DIRECTORY';
@@ -1006,7 +1393,10 @@ addEventListener('hashchange', route);
       return D.filter(d => d.section === s.id && accessible(d)).map(d => `${d.id.padEnd(12)} ${d.title}`).join('\n');
     },
     search: q => D.filter(d => accessible(d) && (d.id + ' ' + d.title).toUpperCase().includes(q.toUpperCase())).map(d => `${d.id.padEnd(12)} ${d.title}`).join('\n') || 'NO MATCH',
-    open: id => { const d = findDoc(id); if (!d || (d.hideId && !accessible(d))) return 'NO SUCH RECORD'; if (!accessible(d)) return 'ACCESS DENIED'; location.hash = '#/d/' + d.id; return 'OPENING ' + d.id; },
+    open: id => { const d = findDoc(id); if (!d && GHOST[id.trim().toUpperCase()]) return GHOST[id.trim().toUpperCase()]; if (!d || (d.hideId && !accessible(d))) return 'NO SUCH RECORD'; if (!accessible(d)) return 'ACCESS DENIED'; location.hash = '#/d/' + d.id; return 'OPENING ' + d.id; },
+    trace: id => { const d = findDoc(id); if (!d && GHOST[id.trim().toUpperCase()]) return 'NO METADATA HELD'; if (!d || (d.hideId && !accessible(d))) return 'NO SUCH RECORD'; if (!accessible(d)) return 'ACCESS DENIED'; return 'TRACE ' + d.id + '\n' + (d.meta || 'METADATA STRIPPED'); },
+    decode,
+    conclude: async a => { const p = PZ.find(x => x.multi), t = a.split(/\s+/).filter(Boolean); if (!isOpen(sec(p.section))) return 'ACCESS DENIED'; if (S.solved[p.id]) return 'CASE CONCLUSION ALREADY FILED'; if (t.length !== p.multi.length) return 'USAGE: CONCLUDE ' + p.multi.map(m => '<' + m.key + '>').join(' '); const ok = (await Promise.all(t.map((x, i) => check(p, x, i)))).every(Boolean); return ok ? solve(p) : 'CONCLUSION REJECTED: ONE OR MORE FINDINGS DO NOT MATCH THE RECORD'; },
     history: () => S.history.length ? S.history.join('\n') : 'NO RECORDS OPENED',
     cred: tryCred, focusCred: () => { document.body.classList.add('show-right'); $('#cred-in').focus(); }
   });
