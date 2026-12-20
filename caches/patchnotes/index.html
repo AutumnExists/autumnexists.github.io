@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTERION // WP-0194</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080C0B;--bg2:#101715;--panel:#151D19;--tx:#C7D5CD;--green:#65E69A;--mg:#315E47;--amber:#D8A64E;--red:#C94D4D;--mute:#718078;
+--mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--doc:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 var(--mono);display:grid;grid-template-columns:240px minmax(0,1fr) 290px;grid-template-rows:auto 1fr auto;overflow:hidden}
+a{color:var(--green)}a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button,input,textarea{font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--mg);padding:6px 9px;border-radius:0}
+button{cursor:pointer;color:var(--green)}button:hover:not(:disabled){background:var(--mg);color:#fff}button:disabled{opacity:.4;cursor:default}
+.ghost{color:var(--mute);border-color:#222;width:100%}
+#top{grid-column:1/4;display:flex;gap:12px;align-items:center;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--mg)}
+.brand{color:var(--green);text-decoration:none;font-weight:600;margin-right:auto}.brand span{color:var(--mute);font-weight:400;margin-left:10px}
+#lvl{color:var(--amber)}.mob{display:none}
+aside{background:var(--bg2);padding:14px;overflow:auto}#left{border-right:1px solid var(--mg)}#right{border-left:1px solid var(--mg)}
+aside h4{margin:18px 0 6px;color:var(--mute);font-weight:600;font-size:12px;border-bottom:1px solid #1d2923}
+aside ul{list-style:none;margin:0;padding:0;font-size:12px}aside li{margin:3px 0}
+aside label{display:block;color:var(--mute);font-size:12px;margin-bottom:3px}
+aside form{margin-bottom:10px}aside input{width:100%;margin-bottom:5px}
+textarea{width:100%;resize:vertical}
+#nav a{display:block;padding:8px 10px;margin-bottom:4px;border:1px solid #1d2923;text-decoration:none;color:var(--tx);background:var(--panel)}
+#nav a:hover,#nav a.cur{border-color:var(--green)}#nav small{display:block;font-size:11px}
+.s-RESTRICTED{color:var(--red)}.s-AVAILABLE,.s-UNLOCKED{color:var(--green)}.s-COMPLETE{color:var(--mute)}.s-UNDERINVESTIGATION{color:var(--amber)}
+#case{margin:16px 0;font-size:12px;color:var(--mute)}
+main{overflow:auto;padding:22px 28px 40px;min-width:0}
+h2{margin:0 0 4px;font-size:20px;color:var(--green)}.muted{color:var(--mute)}
+.badge{font-size:11px;border:1px solid currentColor;padding:1px 6px;vertical-align:middle;margin-left:8px}
+.docs{list-style:none;padding:0}.docs li{padding:6px 0;border-bottom:1px solid #1d2923}.lock{color:var(--mute)}
+.doc{position:relative;max-width:820px;background:var(--panel);border:1px solid var(--mg);padding:22px 26px;font-family:var(--doc);font-size:15px;margin-bottom:20px}
+.doc .hdr{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.08em;border-bottom:1px solid var(--mg);padding-bottom:8px;margin-bottom:12px}
+.doc table{border-collapse:collapse;margin-bottom:12px;width:100%}.doc th{text-align:left;color:var(--mute);font-weight:400;padding:2px 14px 2px 0;white-space:nowrap;vertical-align:top;width:1%}
+.doc pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;overflow-x:auto}
+.stamp{position:absolute;right:18px;top:14px;border:2px solid var(--red);color:var(--red);padding:1px 8px;transform:rotate(3deg);font:600 12px var(--mono);opacity:.85}
+.redact{background:#000;color:#000;border-bottom:1px solid #222;user-select:none}
+.denied{border-color:var(--red)}.denied h2{color:var(--red)}
+.pz{max-width:820px;border:1px solid var(--mg);border-left:4px solid var(--amber);padding:14px 18px;margin:18px 0;background:var(--bg2)}
+.pz.ok{border-left-color:var(--green)}.pz h3{margin:0 0 6px;font-size:15px;color:var(--amber)}.pz.ok h3{color:var(--green)}
+.pz form{display:flex;gap:8px}.pz input{flex:1}.msg{min-height:20px;color:var(--red);font-size:13px;margin-top:6px}.hint{color:var(--mute);border-left:2px solid var(--mg);padding-left:10px;margin:6px 0}
+.boot{color:var(--green);font:600 15px/1.6 var(--mono);min-height:9em;margin:0 0 12px}
+.boot::after{content:"\2588";animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.end{border-color:var(--green);color:var(--green);font-family:var(--mono)}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.14) 2px 3px);animation:flick 7s infinite}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.75}98%{opacity:1}}
+#toast{position:fixed;top:54px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--green);color:var(--green);padding:8px 16px;z-index:60;display:none;max-width:90vw}
+#term{grid-column:1/4;display:none;height:210px;background:#050807;border-top:1px solid var(--green);padding:8px 14px;overflow:hidden;flex-direction:column}
+body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210px}
+#term-out{flex:1;overflow:auto;white-space:pre-wrap;font-size:13px}#term-out .cmd{color:var(--green)}#term-out .err{color:var(--red)}
+.prompt{display:flex;gap:8px;color:var(--green)}.prompt input{flex:1;border:0;background:transparent;padding:2px}
+@media(max-width:900px){
+ body{grid-template-columns:1fr;overflow:auto;height:auto}html,body{height:auto}
+ #top{grid-column:1}.mob{display:inline-block}.brand span{display:none}
+ aside{display:none;grid-column:1;border:0}body.show-left #left,body.show-right #right{display:block}
+ main{padding:16px 12px;overflow:visible}.doc{padding:16px 14px;font-size:14px}#term{grid-column:1;position:fixed;bottom:0;left:0;right:0}
+}
+@media(prefers-reduced-motion:reduce){.scan,.boot::after{animation:none}}
+</style>
+</head><body>
+<div class="scan" aria-hidden="true"></div><div id="toast" role="status"></div>
+<header id="top">
+  <button id="b-nav" class="mob" aria-label="Toggle navigation">MENU</button>
+  <a href="#/home" class="brand">ASTERION SOFTWARE <span>Internal Records / WP-0194</span></a>
+  <span id="lvl"></span>
+  <button id="b-ev" class="mob">EVIDENCE</button>
+  <button id="b-term">TERMINAL</button>
+</header>
+<aside id="left">
+  <nav id="nav" aria-label="Archive sections"></nav>
+  <form id="lookup"><label for="lk">Open record by ID</label><input id="lk" autocomplete="off" spellcheck="false" placeholder="DOC-OVR"></form>
+  <div id="case"></div>
+  <button id="reset" class="ghost">RESET INVESTIGATION</button>
+</aside>
+<main id="main"></main>
+<aside id="right">
+  <form id="cred"><label for="cred-in">Access credential</label><input id="cred-in" autocomplete="off" spellcheck="false"><button>SUBMIT</button></form>
+  <h4>Credentials held</h4><ul id="creds"></ul>
+  <h4>Related records</h4><ul id="rel"></ul>
+  <h4>Evidence viewed</h4><ul id="ev"></ul>
+  <h4>Investigation notes</h4><textarea id="notes" rows="6" placeholder="Notes are saved in this browser."></textarea>
+</aside>
+<section id="term" aria-label="Archive terminal"><div id="term-out"></div><label class="prompt">&gt;<input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal command"></label></section>
+<script type="application/json" id="data-docs">[
+ {
+  "id": "DOC-OVR",
+  "section": "changelog",
+  "template": "memo",
+  "title": "Public case overview",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-OVR"
+   ],
+   [
+    "Date",
+    "2020-02-03"
+   ],
+   [
+    "Author",
+    "Records Division"
+   ],
+   [
+    "Recipient",
+    "Archive reviewers"
+   ],
+   [
+    "Subject",
+    "WP-0194 recovery"
+   ],
+   [
+    "Classification",
+    "LIMITED"
+   ]
+  ],
+  "body": "WAYPOINT was a location-indexing research project (2018-2019). Official records state it was discontinued in November 2019 following a budget restructuring.\n\nA recovered internal copy of the release history has been added to this archive. Reviewers are asked to compare it with the official publication.\n\nARCHIVE CONVENTION: a credential is the identifier of the record at issue. For a release record the identifier is the version tag exactly as written, followed by the build number.",
+  "classification": "LIMITED",
+  "related": [
+   "DOC-CL-OFF",
+   "DOC-CL-INT"
+  ]
+ },
+ {
+  "id": "DOC-CL-OFF",
+  "section": "changelog",
+  "template": "release",
+  "title": "WAYPOINT release history (official)",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-CL-OFF"
+   ],
+   [
+    "Published",
+    "2020-01-15"
+   ],
+   [
+    "Status",
+    "OFFICIAL"
+   ]
+  ],
+  "body": "v0.6.0      build 4411   2019-06-14   Location index prototype. Sync service added.\nv0.7.0      build 4502   2019-08-02   Offline map tiles. Field-test harness.\nv0.7.2      build 4587   2019-09-20   Sync stability fixes.\nv0.8.0      build 4690   2019-11-11   Final maintenance release. Project discontinued (budget restructuring).",
+  "classification": "PUBLIC",
+  "related": [
+   "DOC-CL-INT"
+  ]
+ },
+ {
+  "id": "DOC-CL-INT",
+  "section": "changelog",
+  "template": "release",
+  "title": "WAYPOINT release history (recovered internal copy)",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-CL-INT"
+   ],
+   [
+    "Recovered",
+    "2020-02-01"
+   ],
+   [
+    "Status",
+    "UNVERIFIED"
+   ]
+  ],
+  "body": "v0.6.0      build 4411   2019-06-14   Location index prototype. Sync service added.\nv0.7.0      build 4502   2019-08-02   Offline map tiles. Field-test harness.\nv0.7.2      build 4587   2019-09-24   Sync stability fixes.\nv0.7.3-FT   build 4613   2019-10-09   Field-test build. LOC-REF layer enabled for unlisted records.\nv0.8.0      build 4690   2019-11-11   Removes LOC-REF layer. Shutdown ordered by administration.",
+  "classification": "RESTRICTED",
+  "related": [
+   "DOC-CL-OFF"
+  ]
+ },
+ {
+  "id": "DOC-BT-00",
+  "section": "bugtracker",
+  "template": "memo",
+  "title": "Tracker recovery notice",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-BT-00"
+   ],
+   [
+    "Date",
+    "2020-02-03"
+   ],
+   [
+    "Author",
+    "Records Division"
+   ],
+   [
+    "Subject",
+    "Redacted reporter fields"
+   ]
+  ],
+  "body": "Reporter fields in the recovered incident reports are redacted pending review. Each report carries an archive tag. Read the tags in the true order of events to complete the reporter identifier: EMP- followed by the tags.\n\nAdministrative timestamps were edited after the fact and should not be trusted without a second reference.",
+  "related": [
+   "IR-0409",
+   "IR-0411",
+   "IR-0412",
+   "IR-0415"
+  ]
+ },
+ {
+  "id": "IR-0409",
+  "section": "bugtracker",
+  "template": "incident",
+  "title": "Incident report IR-0409",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "IR-0409"
+   ],
+   [
+    "Admin timestamp",
+    "2019-10-30 (revised)"
+   ],
+   [
+    "Reporter",
+    "[[EMP-????]]"
+   ],
+   [
+    "Severity",
+    "MEDIUM"
+   ],
+   [
+    "Archive tag",
+    "2"
+   ],
+   [
+    "Investigation status",
+    "Open"
+   ],
+   [
+    "Related records",
+    "None"
+   ]
+  ],
+  "body": "During the field-test session of 2019-10-09 (build 4613) the harness returned 14 location records with no matching entry in the approved dataset. Requesting review.",
+  "related": [
+   "DOC-BT-00",
+   "DOC-LOG-01"
+  ]
+ },
+ {
+  "id": "IR-0411",
+  "section": "bugtracker",
+  "template": "incident",
+  "title": "Incident report IR-0411",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "IR-0411"
+   ],
+   [
+    "Admin timestamp",
+    "2019-10-10"
+   ],
+   [
+    "Reporter",
+    "[[EMP-????]]"
+   ],
+   [
+    "Severity",
+    "HIGH"
+   ],
+   [
+    "Archive tag",
+    "7"
+   ],
+   [
+    "Investigation status",
+    "Escalated"
+   ],
+   [
+    "Related records",
+    "IR-0415"
+   ]
+  ],
+  "body": "Escalation following IR-0415. Reporter's project access has been scheduled for review. Requesting an independent investigation. Written 2019-10-21.",
+  "related": [
+   "DOC-BT-00",
+   "DOC-LOG-01"
+  ]
+ },
+ {
+  "id": "IR-0412",
+  "section": "bugtracker",
+  "template": "incident",
+  "title": "Incident report IR-0412",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "IR-0412"
+   ],
+   [
+    "Admin timestamp",
+    "2019-10-14"
+   ],
+   [
+    "Reporter",
+    "[[EMP-????]]"
+   ],
+   [
+    "Severity",
+    "MEDIUM"
+   ],
+   [
+    "Archive tag",
+    "2"
+   ],
+   [
+    "Investigation status",
+    "Resolved (administrative)"
+   ],
+   [
+    "Related records",
+    "IR-0409"
+   ]
+  ],
+  "body": "Follow-up to IR-0409. A rerun on 2019-10-11 reproduced the unlisted records. All carry the reference prefix LOC-REF.",
+  "related": [
+   "DOC-BT-00",
+   "DOC-LOG-01"
+  ]
+ },
+ {
+  "id": "IR-0415",
+  "section": "bugtracker",
+  "template": "incident",
+  "title": "Incident report IR-0415",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "IR-0415"
+   ],
+   [
+    "Admin timestamp",
+    "2019-10-12"
+   ],
+   [
+    "Reporter",
+    "[[EMP-????]]"
+   ],
+   [
+    "Severity",
+    "HIGH"
+   ],
+   [
+    "Archive tag",
+    "0"
+   ],
+   [
+    "Investigation status",
+    "Reopened"
+   ],
+   [
+    "Related records",
+    "IR-0412"
+   ]
+  ],
+  "body": "Reopens IR-0412, which was closed without a fix. A rerun on 2019-10-16 shows the LOC-REF records persist and a source tile has been removed from the sync set.",
+  "related": [
+   "DOC-BT-00",
+   "DOC-LOG-01"
+  ]
+ },
+ {
+  "id": "DOC-DB-DIR",
+  "section": "database",
+  "template": "employee",
+  "title": "Employee directory (current)",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-DB-DIR"
+   ],
+   [
+    "Department",
+    "All"
+   ],
+   [
+    "Project assignment",
+    "WAYPOINT"
+   ],
+   [
+    "Employment status",
+    "See entries"
+   ]
+  ],
+  "body": "ID         NAME            DEPARTMENT   STATUS\nEMP-2201   M. Alvarez      Systems      Active\nEMP-2202   T. Okafor       Mapping      Active\nEMP-2203   L. Brandt       Docs         Active\nEMP-2204   S. Whitlock     QA           Active\nEMP-2205   D. Hartmann     Field Test   Active\nEMP-2206   P. Nasser       Field Test   Transferred\nEMP-2208   K. Lindqvist    Admin        Active\nEMP-2209   J. Moreau       Build        Active\nEMP-2210   A. Castellan    Security     Active\nADM-0007   [[__________]]  Admin        Active",
+  "related": [
+   "DOC-LOG-01"
+  ]
+ },
+ {
+  "id": "EMP-2207",
+  "section": "database",
+  "template": "employee",
+  "title": "Historical employee record",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "EMP-2207"
+   ],
+   [
+    "Name",
+    "R. [[Vance]]"
+   ],
+   [
+    "Department",
+    "Field Test"
+   ],
+   [
+    "Position",
+    "Test Engineer"
+   ],
+   [
+    "Project assignment",
+    "WAYPOINT"
+   ],
+   [
+    "Access level",
+    "REVOKED"
+   ],
+   [
+    "Employment status",
+    "REMOVED FROM DIRECTORY 2019-10-23"
+   ]
+  ],
+  "body": "Project access revoked 2019-10-22 by administrative order. Revocation ticket: AR-7731.\nDirectory entry removed the following day.\nAuthorized by: [[__________]]",
+  "hideId": true,
+  "needs": "p02",
+  "denyMsg": "Restricted record. An employee identifier is required.",
+  "related": [
+   "DOC-DB-DIR",
+   "DOC-LOG-01"
+  ]
+ },
+ {
+  "id": "DOC-LOG-01",
+  "section": "database",
+  "template": "log",
+  "title": "Document system log, WP-DOCS and WP-ACL",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-LOG-01"
+   ],
+   [
+    "System identifier",
+    "WP-DOCS / WP-ACL / WP-DIR"
+   ],
+   [
+    "Status",
+    "Partial export"
+   ]
+  ],
+  "body": "PROJECT FREEZE: 2019-10-15 18:00. After the freeze, document changes require an approved change ticket.\nAPPROVED TICKETS: CHG-1140 -> REF-88190 | CHG-1152 -> REF-88204\n\nTIMESTAMP            SYSTEM    USER       EVENT             STATUS  REF\n2019-10-09 14:02:11  WP-DOCS   EMP-2205   CREATE DOC-FT-07  OK      REF-88101\n2019-10-15 18:00:00  WP-DOCS   SYSTEM     FREEZE PROJECT    OK      REF-88150\n2019-10-16 03:12:44  WP-DOCS   BUILD-SVC  MODIFY DOC-FT-07  OK      REF-88190\n2019-10-17 10:31:05  WP-DOCS   EMP-2203   MODIFY DOC-REL-2  OK      REF-88204\n2019-10-19 02:14:09  WP-DOCS   ADM-0007   MODIFY DOC-FT-07  OK      REF-88213\n2019-10-20 09:00:12  WP-DOCS   EMP-2210   READ   DOC-FT-07  OK      REF-88217\n2019-10-22 11:45:00  WP-ACL    ADM-0007   REVOKE EMP-2207   OK      REF-88231\n2019-10-23 08:20:31  WP-DIR    ADM-0007   DELETE EMP-2207   OK      REF-88236",
+  "related": [
+   "DOC-DB-DIR"
+  ]
+ },
+ {
+  "id": "DOC-DRAFT-05",
+  "section": "archive",
+  "template": "memo",
+  "title": "[DRAFT] Source material for puzzle 5",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-DRAFT-05"
+   ],
+   [
+    "Status",
+    "PLACEHOLDER"
+   ]
+  ],
+  "body": "Replace this record with the real content for puzzle 5 (Altered memo).\nDEV NOTE: the placeholder answer is PLACEHOLDER05."
+ },
+ {
+  "id": "DOC-DRAFT-06",
+  "section": "archive",
+  "template": "memo",
+  "title": "[DRAFT] Source material for puzzle 6",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-DRAFT-06"
+   ],
+   [
+    "Status",
+    "PLACEHOLDER"
+   ]
+  ],
+  "body": "Replace this record with the real content for puzzle 6 (Original timeline).\nDEV NOTE: the placeholder answer is PLACEHOLDER06."
+ },
+ {
+  "id": "DOC-DRAFT-07",
+  "section": "archive",
+  "template": "memo",
+  "title": "[DRAFT] Source material for puzzle 7",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-DRAFT-07"
+   ],
+   [
+    "Status",
+    "PLACEHOLDER"
+   ]
+  ],
+  "body": "Replace this record with the real content for puzzle 7 (Recovered communication).\nDEV NOTE: the placeholder answer is PLACEHOLDER07."
+ },
+ {
+  "id": "DOC-DRAFT-08",
+  "section": "recovery",
+  "template": "memo",
+  "title": "[DRAFT] Source material for puzzle 8",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-DRAFT-08"
+   ],
+   [
+    "Status",
+    "PLACEHOLDER"
+   ]
+  ],
+  "body": "Replace this record with the real content for puzzle 8 (Reconstruction).\nDEV NOTE: the placeholder answer is PLACEHOLDER08."
+ },
+ {
+  "id": "DOC-RC-REP",
+  "section": "recovery",
+  "template": "memo",
+  "title": "Final investigation report",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-RC-REP"
+   ],
+   [
+    "Status",
+    "PLACEHOLDER"
+   ]
+  ],
+  "body": "[DRAFT] Confirms that the cancellation explanation was falsified. Written in Phase 4.",
+  "needs": "p08",
+  "classification": "RESTRICTED"
+ },
+ {
+  "id": "DOC-RC-FT",
+  "section": "recovery",
+  "template": "comm",
+  "title": "Recovered field-test document WP-FT-0194",
+  "fields": [
+   [
+    "Organization",
+    "ASTERION SOFTWARE, Internal Records Division"
+   ],
+   [
+    "Document ID",
+    "DOC-RC-FT"
+   ],
+   [
+    "Sender",
+    "[[__________]]"
+   ],
+   [
+    "Recovery status",
+    "RECOVERED"
+   ]
+  ],
+  "body": "[DRAFT] Field-test conclusion goes here.\n\nREFERENCE POSITION (PLACEHOLDER)\nN 00 00.000   E 000 00.000\n\nThe geographical puzzle that derives the real position from story clues is written in Phase 5. When the cache is found, submit its verification code in the RECOVERY section.\nDEV NOTE: the placeholder code is PLACEHOLDER09.",
+  "needs": "p08",
+  "classification": "RESTRICTED"
+ }
+]</script>
+<script type="application/json" id="data-puzzles">{
+ "sections": [
+  {
+   "id": "changelog",
+   "name": "CHANGELOG",
+   "requires": [],
+   "blurb": "Release records and version history."
+  },
+  {
+   "id": "bugtracker",
+   "name": "BUG TRACKER",
+   "requires": [
+    "p01"
+   ],
+   "blurb": "Incident reports and developer comments.",
+   "hint": "A credential from the release records opens this section."
+  },
+  {
+   "id": "database",
+   "name": "DATABASE",
+   "requires": [],
+   "blurb": "Employee directory, access logs and administrative records. Some entries are restricted."
+  },
+  {
+   "id": "archive",
+   "name": "ARCHIVE",
+   "requires": [
+    "p03",
+    "p04"
+   ],
+   "blurb": "Deleted documents, meetings and recovered attachments.",
+   "hint": "Two separate evidence credentials from the DATABASE are required."
+  },
+  {
+   "id": "recovery",
+   "name": "RECOVERY",
+   "requires": [
+    "p05",
+    "p06",
+    "p07"
+   ],
+   "blurb": "Final reconstruction and the recovered document.",
+   "hint": "Complete the main investigation first."
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "p01",
+   "section": "changelog",
+   "title": "Version discrepancy",
+   "prompt": "Compare the official and recovered release histories. One release was removed from the public record. Submit its credential (version tag and build number).",
+   "reward": "BUG TRACKER ACCESS GRANTED",
+   "answers": [
+    "9026acdb988a1b46768fe3ea037c9cf45d3e0023fcb81f9a4458eeceb80fa975",
+    "a96d3622b2776adfcf7e6a7c0c9753d36bf7a44465baa1d7e34df95a2689ace2"
+   ],
+   "hints": [
+    "The two histories do not list the same number of releases.",
+    "Compare line by line. Some date and wording changes are decoys; look for a whole entry that is missing.",
+    "The missing entry is a field-test build from October 2019. Use its full version tag, then its build number."
+   ]
+  },
+  {
+   "id": "p02",
+   "section": "bugtracker",
+   "title": "Incident chronology",
+   "prompt": "Order the four incident reports by when events actually happened, not by their administrative timestamps. Read the archive tags in that order and submit the reporter's employee identifier.",
+   "reward": "EMPLOYEE IDENTIFIER RECOVERED",
+   "answers": [
+    "5281a297d8faa5c553d3b8a9ad23903bb9de7ea168dfc6d016b4f00e21703e4c",
+    "2d898d581386c9ccbeb8ed018db6c17c5fd585b88c22fae9c38a9b5562a07981"
+   ],
+   "hints": [
+    "Not every timestamp represents the creation of a report.",
+    "Each description mentions dates of field-test sessions and earlier reports. Use those, and compare them with the administrative stamps.",
+    "Start with the report that refers to no earlier report. Each later report builds on one before it."
+   ]
+  },
+  {
+   "id": "p03",
+   "section": "database",
+   "title": "The missing employee",
+   "prompt": "An employee named in the incident reports is absent from the current directory. Retrieve the historical record and submit the access revocation ticket reference.",
+   "reward": "ARCHIVE CREDENTIAL 1 OF 2 ISSUED",
+   "answers": [
+    "b6ced1a49cda45d513ea19b27561e8537499b8be07657ebd4c1e87f7e5206085"
+   ],
+   "hints": [
+    "Compare the directory's ID sequence with the identifier you recovered.",
+    "Historical records open by ID once you hold the identifier. Use OPEN in the terminal or the ID lookup in the sidebar.",
+    "The record names a ticket for the revocation. The format is AR- followed by four digits."
+   ]
+  },
+  {
+   "id": "p04",
+   "section": "database",
+   "title": "Access logs",
+   "prompt": "Find the document modification made after the project freeze that has no approved change ticket. Submit its reference number.",
+   "reward": "ARCHIVE CREDENTIAL 2 OF 2 ISSUED",
+   "answers": [
+    "a8314aff19c5247bb142e2106b53d2e2cb11dabdb841e810094e7dd8e3dea1a6",
+    "4670f5bb683f6ce05992c42616a3b7eb096a45bebc92e64b089219204c410cde"
+   ],
+   "hints": [
+    "The log header explains what must exist after the freeze.",
+    "List every MODIFY event after the freeze, then match each reference against the approved tickets.",
+    "Only one post-freeze modification is not covered by a ticket. Note who made it, and when."
+   ]
+  },
+  {
+   "id": "p05",
+   "section": "archive",
+   "title": "Altered memo",
+   "prompt": "[DRAFT] Prompt for puzzle 5. Placeholder answer: PLACEHOLDER05.",
+   "reward": "PUZZLE 5 EVIDENCE RECOVERED",
+   "answers": [
+    "f60510b2e2bfef6052d0680a9857b97b87cbe0f8cd62667ec695110ca95cac46"
+   ],
+   "hints": [
+    "[DRAFT] Direction.",
+    "[DRAFT] Method.",
+    "[DRAFT] Near solution."
+   ]
+  },
+  {
+   "id": "p06",
+   "section": "archive",
+   "title": "Original timeline",
+   "prompt": "[DRAFT] Prompt for puzzle 6. Placeholder answer: PLACEHOLDER06.",
+   "reward": "PUZZLE 6 EVIDENCE RECOVERED",
+   "answers": [
+    "8448254d481866917b35814cc2120c42868a59ed558ccdb8385f57cfcb5393bc"
+   ],
+   "hints": [
+    "[DRAFT] Direction.",
+    "[DRAFT] Method.",
+    "[DRAFT] Near solution."
+   ]
+  },
+  {
+   "id": "p07",
+   "section": "archive",
+   "title": "Recovered communication",
+   "prompt": "[DRAFT] Prompt for puzzle 7. Placeholder answer: PLACEHOLDER07.",
+   "reward": "PUZZLE 7 EVIDENCE RECOVERED",
+   "answers": [
+    "ccbfc070fff3e9127c4f474b6b58897a57575a04bd2561e349e2f776269d998f"
+   ],
+   "hints": [
+    "[DRAFT] Direction.",
+    "[DRAFT] Method.",
+    "[DRAFT] Near solution."
+   ]
+  },
+  {
+   "id": "p08",
+   "section": "recovery",
+   "title": "Reconstruction",
+   "prompt": "[DRAFT] Prompt for puzzle 8. Placeholder answer: PLACEHOLDER08.",
+   "reward": "PUZZLE 8 EVIDENCE RECOVERED",
+   "answers": [
+    "1f0f28e1b165eff73065ae47046e5a64999101f643a84038a71b746912f1e4e3"
+   ],
+   "hints": [
+    "[DRAFT] Direction.",
+    "[DRAFT] Method.",
+    "[DRAFT] Near solution."
+   ]
+  },
+  {
+   "id": "p09",
+   "section": "recovery",
+   "title": "Final recovery",
+   "prompt": "Use the recovered field-test document to find the physical cache. Submit the cache verification code. [DRAFT: placeholder code is PLACEHOLDER09]",
+   "reward": "CASE WP-0194 RESOLVED",
+   "answers": [
+    "bac6c677184abe79c027b891753b81af2b7ace5d1283b3331747b4ffeeccf6c9"
+   ],
+   "hints": [
+    "[DRAFT] Direction.",
+    "[DRAFT] Method.",
+    "[DRAFT] Near solution."
+   ]
+  }
+ ]
+}</script>
+<script type="module">
+const KEY = 'patchnotes.v2';
+const fresh = () => ({ solved: {}, discovered: [], visited: {}, hints: {}, creds: [], history: [], notes: '' });
+function load() { try { return { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { return fresh(); } }
+function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage blocked */ } }
+function reset() { try { localStorage.removeItem(KEY); } catch (e) {} return fresh(); }
+
+// Answers are stored as salted SHA-256 hashes: SHA-256("WP0194:<puzzleId>:<normalized answer>").
+// This keeps casual source-viewers honest; it is not real security (see spec section 13).
+const norm = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function sha(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function check(puzzle, answer) {
+  const a = norm(answer);
+  if (!a) return false;
+  return puzzle.answers.includes(await sha(`WP0194:${puzzle.id}:${a}`));
+}
+
+// Fictional terminal. It only calls the small API that app.js passes in: no real commands, no network.
+function initTerminal(api) {
+  const out = document.getElementById('term-out'), inp = document.getElementById('term-in');
+  const print = (t, c = '') => { const d = document.createElement('div'); d.className = c; d.textContent = t; out.append(d); out.scrollTop = out.scrollHeight; };
+  const banner = () => print(`ASTERION ARCHIVE TERMINAL\nBUILD 4.19.2\n\nUSER: GUEST_0194\nACCESS LEVEL: ${api.level()}\n\nTYPE HELP FOR AVAILABLE COMMANDS.\n`);
+  banner();
+  const cmds = {
+    HELP: () => 'HELP     list commands\nSTATUS   investigation status\nDIR [x]  list sections, or records in section x\nSEARCH q search accessible titles and IDs\nOPEN id  open a record\nACCESS   enter a credential (ACCESS <credential>)\nHISTORY  previously opened records\nCLEAR    clear the screen',
+    STATUS: () => api.status(),
+    DIR: a => api.dir(a),
+    SEARCH: a => a ? api.search(a) : 'USAGE: SEARCH <text>',
+    OPEN: a => a ? api.open(a) : 'USAGE: OPEN <record id>',
+    HISTORY: () => api.history(),
+    CLEAR: () => { out.textContent = ''; return ''; },
+    ACCESS: async a => { if (!a) { api.focusCred(); return 'CREDENTIAL ENTRY OPENED (right panel).'; } return await api.cred(a); }
+  };
+  inp.addEventListener('keydown', async e => {
+    if (e.key !== 'Enter') return;
+    const line = inp.value.trim(); inp.value = '';
+    if (!line) return;
+    print('> ' + line, 'cmd');
+    const [c, ...r] = line.split(/\s+/), f = cmds[c.toUpperCase()];
+    if (!f) return print('UNKNOWN COMMAND. TYPE HELP.', 'err');
+    const res = await f(r.join(' '));
+    if (res) print(res, /DENIED|REJECTED|NO SUCH|NO MATCH/.test(res) ? 'err' : '');
+  });
+}
+
+
+const $ = s => document.querySelector(s), main = $('#main');
+const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const fmt = t => esc(t).replace(/\[\[(.+?)\]\]/g, '<span class="redact">$1</span>'); // [[text]] = redaction bar
+const TPL = { memo: 'INTERNAL MEMORANDUM', incident: 'INCIDENT REPORT', log: 'SYSTEM LOG', employee: 'EMPLOYEE RECORD', comm: 'RECOVERED COMMUNICATION', release: 'RELEASE RECORD' };
+let D = [], SEC = [], PZ = [], S = load();
+
+const sec = id => SEC.find(s => s.id === id);
+const isOpen = s => s.requires.every(r => S.solved[r]);
+const secPz = id => PZ.filter(p => p.section === id);
+const accessible = d => isOpen(sec(d.section)) && (!d.needs || S.solved[d.needs]);
+const findDoc = id => D.find(d => d.id.toUpperCase() === id.trim().toUpperCase());
+const level = () => isOpen(sec('recovery')) ? 'FULL' : isOpen(sec('archive')) ? 'ELEVATED' : isOpen(sec('bugtracker')) ? 'STANDARD' : 'LIMITED';
+function status(s) {
+  if (!isOpen(s)) return 'RESTRICTED';
+  const ps = secPz(s.id);
+  if (ps.length && ps.every(p => S.solved[p.id])) return 'COMPLETE';
+  if (S.visited[s.id]) return 'UNDER INVESTIGATION';
+  return s.requires.length ? 'UNLOCKED' : 'AVAILABLE';
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 4500); }
+function typeInto(el, text) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.textContent = text; return; }
+  let i = 0; (function t() { el.textContent = text.slice(0, i); if (i++ < text.length) setTimeout(t, 14); })();
+}
+
+/* ---------- puzzle logic ---------- */
+function solve(p) {
+  const before = SEC.filter(isOpen).map(s => s.id);
+  S.solved[p.id] = 1; S.creds.push(p.reward); save(S);
+  const opened = SEC.filter(s => isOpen(s) && !before.includes(s.id)).map(s => s.name);
+  renderSide(); route();
+  const msg = `ACCEPTED: ${p.reward}` + (opened.length ? ` | SECTION UNLOCKED: ${opened.join(', ')}` : '');
+  toast(msg); return msg;
+}
+async function tryCred(text) { // tries every unsolved puzzle in an unlocked section
+  for (const p of PZ) if (!S.solved[p.id] && isOpen(sec(p.section)) && await check(p, text)) return solve(p);
+  return 'CREDENTIAL REJECTED';
+}
+
+/* ---------- views ---------- */
+function home() {
+  main.innerHTML = `<div class="doc"><pre class="boot" id="boot"></pre>
+  <p>You have obtained a partial recovery of the WAYPOINT project records. The official history says the project ended in an ordinary budget review. The surviving documents disagree.</p>
+  <p>Start with the <a href="#/s/changelog">CHANGELOG</a> and read the public case overview. Compare documents against each other. Open the terminal (top right) for search and direct record access.</p></div>`;
+  typeInto($('#boot'), `ASTERION SOFTWARE\nINTERNAL RECORDS DIVISION\n\nWAYPOINT INVESTIGATION ARCHIVE\nCASE: WP-0194\nARCHIVE STATUS: ${S.solved.p09 ? 'RECOVERED' : 'PARTIALLY RECOVERED'}\nACCESS LEVEL: ${level()}`);
+}
+function denied(s, d) {
+  const need = s.requires.filter(r => !S.solved[r]).length;
+  main.innerHTML = `<div class="doc denied"><h2>ACCESS DENIED</h2><p>${d ? esc(d.denyMsg || 'This record is restricted.') : `${esc(s.name)} is restricted. ${need} evidence credential${need === 1 ? '' : 's'} still required.`}</p><p class="muted">${d ? '' : esc(s.hint || '')}</p></div>`;
+}
+function pcard(p) {
+  const h = S.hints[p.id] || 0, n = p.id.replace('p', '');
+  if (S.solved[p.id]) return `<div class="pz ok"><h3>PUZZLE ${n}: ${esc(p.title)}</h3><p>SOLVED. ${esc(p.reward)}</p></div>`;
+  return `<div class="pz" data-p="${p.id}"><h3>PUZZLE ${n}: ${esc(p.title)}</h3><p>${fmt(p.prompt)}</p>
+  <form class="ans"><input aria-label="Answer for puzzle ${n}" placeholder="Enter your finding" autocomplete="off" spellcheck="false"><button>SUBMIT</button></form><div class="msg" role="alert"></div>
+  ${p.hints.slice(0, h).map((t, i) => `<div class="hint"><b>Hint ${i + 1}:</b> ${fmt(t)}</div>`).join('')}
+  ${h < 3 ? `<button type="button" data-hint="${p.id}">${h ? 'Next hint' : 'Need a hint?'}</button>` : ''}</div>`;
+}
+function secView(id) {
+  const s = sec(id); if (!s) return home();
+  if (!isOpen(s)) return denied(s);
+  S.visited[id] = 1; save(S); renderSide();
+  const docs = D.filter(d => d.section === id);
+  main.innerHTML = `<h2>${esc(s.name)}<span class="badge s-${status(s).replace(/ /g, '')}">${status(s)}</span></h2><p class="muted">${esc(s.blurb)}</p>
+  <ul class="docs">${docs.map(d => accessible(d) ? `<li><a href="#/d/${d.id}">${d.id}</a>  ${esc(d.title)}</li>` : `<li class="lock">[RESTRICTED] ${d.hideId ? '' : d.id + '  '}${esc(d.title)}</li>`).join('')}</ul>
+  ${secPz(id).map(pcard).join('')}
+  ${id === 'recovery' && S.solved.p09 ? `<div class="doc end"><pre>INVESTIGATION COMPLETE.\n\nCASE WP-0194\n\nSTATUS: RESOLVED.\nARCHIVE STATUS: RECOVERED.\n\nEND OF FILE.</pre></div>` : ''}`;
+}
+function docView(id) {
+  const d = findDoc(id); if (!d) return home();
+  if (!accessible(d)) return denied(sec(d.section), d);
+  if (!S.discovered.includes(d.id)) S.discovered.push(d.id);
+  S.history = S.history.filter(x => x !== d.id).concat(d.id); S.visited[d.section] = 1; save(S); renderSide(d);
+  main.innerHTML = `<article class="doc"><div class="stamp">${esc(d.classification || 'RESTRICTED')}</div>
+  <div class="hdr">ASTERION SOFTWARE | ${TPL[d.template] || 'RECORD'}</div>
+  <table>${d.fields.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${fmt(v)}</td></tr>`).join('')}</table><pre>${fmt(d.body)}</pre></article>
+  <p><a href="#/s/${d.section}">Back to ${esc(sec(d.section).name)}</a></p>`;
+}
+function route() {
+  const [, kind, id] = (location.hash || '#/home').split('/');
+  main.scrollTop = 0; document.body.classList.remove('show-left', 'show-right');
+  if (kind === 's') secView(id); else if (kind === 'd') docView(decodeURIComponent(id || '')); else { home(); renderSide(); }
+}
+function renderSide(cur) {
+  const here = (location.hash.split('/')[2] || '');
+  $('#nav').innerHTML = SEC.map(s => { const st = status(s); return `<a href="#/s/${s.id}" class="${here === s.id ? 'cur' : ''}">${esc(s.name)}<small class="s-${st.replace(/ /g, '')}">${st}</small></a>`; }).join('');
+  $('#lvl').textContent = 'ACCESS: ' + level();
+  $('#case').textContent = `CASE WP-0194\n${S.solved.p09 ? 'RESOLVED' : 'OPEN'} | ${Object.keys(S.solved).length}/${PZ.length} puzzles`;
+  $('#case').style.whiteSpace = 'pre';
+  $('#creds').innerHTML = S.creds.map(c => `<li>${esc(c)}</li>`).join('') || '<li class="muted">None yet</li>';
+  $('#ev').innerHTML = S.discovered.map(i => { const d = findDoc(i); return `<li><a href="#/d/${i}">${i}</a></li>`; }).join('') || '<li class="muted">No records opened</li>';
+  const rel = (cur && cur.related || []).filter(i => findDoc(i) && accessible(findDoc(i)));
+  $('#rel').innerHTML = rel.map(i => `<li><a href="#/d/${i}">${i}</a></li>`).join('') || '<li class="muted">None for this view</li>';
+}
+
+/* ---------- events ---------- */
+main.addEventListener('submit', async e => {
+  const card = e.target.closest('[data-p]'); if (!card) return; e.preventDefault();
+  const p = PZ.find(x => x.id === card.dataset.p), val = card.querySelector('input').value;
+  if (await check(p, val)) solve(p); else card.querySelector('.msg').textContent = 'Not accepted. Re-check the evidence, or use a hint.';
+});
+main.addEventListener('click', e => {
+  const b = e.target.closest('[data-hint]'); if (!b) return;
+  S.hints[b.dataset.hint] = Math.min(3, (S.hints[b.dataset.hint] || 0) + 1); save(S); route();
+});
+$('#cred').addEventListener('submit', async e => { e.preventDefault(); const i = $('#cred-in'); if (!i.value.trim()) return; const r = await tryCred(i.value); if (r.startsWith('CRED')) toast(r); i.value = ''; });
+$('#lookup').addEventListener('submit', e => { e.preventDefault(); const i = $('#lk'), d = findDoc(i.value); if (d && (accessible(d) || !d.hideId)) location.hash = '#/d/' + d.id; else toast('NO SUCH RECORD'); i.value = ''; });
+$('#notes').addEventListener('input', e => { S.notes = e.target.value; save(S); });
+$('#reset').addEventListener('click', () => { if (confirm('Erase all investigation progress in this browser?')) { S = reset(); $('#notes').value = ''; location.hash = '#/home'; renderSide(); route(); } });
+$('#b-term').addEventListener('click', () => document.body.classList.toggle('show-term'));
+$('#b-nav').addEventListener('click', () => document.body.classList.toggle('show-left'));
+$('#b-ev').addEventListener('click', () => document.body.classList.toggle('show-right'));
+addEventListener('hashchange', route);
+
+/* ---------- boot ---------- */
+(async function init() {
+  try {
+    D = JSON.parse($('#data-docs').textContent); const pz = JSON.parse($('#data-puzzles').textContent); SEC = pz.sections; PZ = pz.puzzles;
+  } catch (err) { main.innerHTML = '<div class="doc denied"><h2>ARCHIVE OFFLINE</h2><p>Embedded data could not be parsed.</p></div>'; return; }
+  $('#notes').value = S.notes;
+  initTerminal({
+    level,
+    status: () => `CASE WP-0194: ${S.solved.p09 ? 'RESOLVED' : 'OPEN'}\nACCESS LEVEL: ${level()}\nPUZZLES SOLVED: ${Object.keys(S.solved).length}/${PZ.length}\nRECORDS OPENED: ${S.discovered.length}`,
+    dir: a => {
+      if (!a) return SEC.map(s => `${s.id.toUpperCase().padEnd(11)} ${status(s)}`).join('\n');
+      const s = sec(a.toLowerCase()); if (!s) return 'NO SUCH DIRECTORY';
+      if (!isOpen(s)) return 'ACCESS DENIED';
+      return D.filter(d => d.section === s.id && accessible(d)).map(d => `${d.id.padEnd(12)} ${d.title}`).join('\n');
+    },
+    search: q => D.filter(d => accessible(d) && (d.id + ' ' + d.title).toUpperCase().includes(q.toUpperCase())).map(d => `${d.id.padEnd(12)} ${d.title}`).join('\n') || 'NO MATCH',
+    open: id => { const d = findDoc(id); if (!d || (d.hideId && !accessible(d))) return 'NO SUCH RECORD'; if (!accessible(d)) return 'ACCESS DENIED'; location.hash = '#/d/' + d.id; return 'OPENING ' + d.id; },
+    history: () => S.history.length ? S.history.join('\n') : 'NO RECORDS OPENED',
+    cred: tryCred, focusCred: () => { document.body.classList.add('show-right'); $('#cred-in').focus(); }
+  });
+  renderSide(); route();
+})();
+</script>
+</body></html>
