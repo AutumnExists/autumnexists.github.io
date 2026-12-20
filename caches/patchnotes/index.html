@@ -118,7 +118,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
     "LIMITED"
    ]
   ],
-  "body": "WAYPOINT was a location-indexing research project (2018-2019). Official records state it was discontinued in November 2019 following a budget restructuring.\n\nA recovered internal copy of the release history has been added to this archive. Reviewers are asked to compare it with the official publication.\n\nARCHIVE CONVENTION: a credential is the identifier of the record at issue. For a release record the identifier is the version tag exactly as written, followed by the build number.",
+  "body": "WAYPOINT was a location-indexing research project founded by Giyo Kash in 2018. Official records state it was discontinued in November of 2019 following a budget restructuring.\n\nA recovered internal copy of the release history has been added to this archive. The official publication may differ from this one. \n\nARCHIVE CONVENTION: a credential is the identifier of the record at issue. For a release record the identifier is the version tag exactly as written, followed by the build number.",
   "classification": "LIMITED",
   "related": [
    "DOC-CL-OFF",
@@ -707,7 +707,7 @@ body.show-term #term{display:flex}body.show-term{grid-template-rows:auto 1fr 210
    "id": "p02",
    "section": "bugtracker",
    "title": "Incident chronology",
-   "prompt": "Order the four incident reports by when events actually happened, not by their administrative timestamps. Read the archive tags in that order and submit the reporter's employee identifier.",
+   "prompt": "Order the four incident reports by when events actually happened, not by their administrative timestamps. Read the ARCHIVE TAGS in that order, as that is the REPORTER'S EMPLOYEE INDENTIFIER and submit it.",
    "reward": "EMPLOYEE IDENTIFIER RECOVERED",
    "answers": [
     "5281a297d8faa5c553d3b8a9ad23903bb9de7ea168dfc6d016b4f00e21703e4c",
@@ -918,7 +918,7 @@ async function tryCred(text) { // tries every unsolved puzzle in an unlocked sec
 /* ---------- views ---------- */
 function home() {
   main.innerHTML = `<div class="doc"><pre class="boot" id="boot"></pre>
-  <p>You have obtained a partial recovery of the WAYPOINT project records. The official history says the project ended in an ordinary budget review. The surviving documents disagree.</p>
+  <p>You, a geocaching detective, have obtained a partial recovery of the WAYPOINT project records. The official listed history says the project ended due to bankruptcy. The documents that were found says differently.</p>
   <p>Start with the <a href="#/s/changelog">CHANGELOG</a> and read the public case overview. Compare documents against each other. Open the terminal (top right) for search and direct record access.</p></div>`;
   typeInto($('#boot'), `ASTERION SOFTWARE\nINTERNAL RECORDS DIVISION\n\nWAYPOINT INVESTIGATION ARCHIVE\nCASE: WP-0194\nARCHIVE STATUS: ${S.solved.p09 ? 'RECOVERED' : 'PARTIALLY RECOVERED'}\nACCESS LEVEL: ${level()}`);
 }
