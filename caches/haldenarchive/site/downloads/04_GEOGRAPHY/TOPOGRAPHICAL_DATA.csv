@@ -1,6 +1,0 @@
-zone,elevation_m,gas_density_ratio,pooling_risk,vent_path
-Hall C Lower Bay,-4.2,1.64 (heavier than air),EXTREME,DMP-C4 (failed closed)
-Hall C Upper Catwalk,0.8,1.64,LOW,HATCH C-94 / TUNNEL-04
-Muster A (West),2.4,1.64,NONE,Upwind
-Muster B (East),-1.1,1.64,SEVERE,Downwind WSW 245 deg plume
-North Creek Culvert,-0.6,1.64,LOW,Crosswind runoff
