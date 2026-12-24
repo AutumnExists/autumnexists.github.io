@@ -1,0 +1,10 @@
+date,ticket,tech_badge,area,action
+2009-01-12,MT-0041,HS-0612,Hall A,Replaced fluorescent ballast row 3
+2009-01-29,MT-0058,HS-0355,Lobby,Floor wax scheduled overnight
+2009-02-08,MT-0072,HS-0612,Hall B,Checked pressure gauge calibration
+2009-02-19,MT-0089,HS-0189,Control,Verified NTP clock drift < 0.2s
+2009-03-03,MT-0104,HS-0612,Hall D,Lubricated air handler belt
+2009-03-09,MT-0117,HS-0419,Hall C Rear,Greased & freed rusted hinge on 1994 condensate door (TUNNEL-04 / HATCH C-94); verified latch opens from inside
+2009-03-10,MT-0119,HS-0355,Cafeteria,Replaced water filter cartridge
+2009-03-11,WO-090311-C4,HS-0419,Hall C,FLAGGED CRITICAL: DMP-C4 fails closed; gas pools if muted (CLOSED BY D. COLE)
+2009-03-16,MT-0128,HS-0311,Gate North,Cleared brush near creek culvert grate

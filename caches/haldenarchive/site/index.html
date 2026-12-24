@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALDEN ARCHIVE // Internal Oversight / HA-0903</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="crt">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">HALDEN ARCHIVE</span>
+      <span class="brand-sub">Internal Oversight / HA-0903</span>
+    </div>
+    <div class="topbar-right">
+      <span id="accessPill" class="access-pill">ACCESS: RESTRICTED</span>
+      <button id="toggleCrtBtn" class="btn btn-dim" title="Toggle subtle CRT lines">CRT</button>
+      <button id="replayIntroBtn" class="btn btn-dim">INTRO</button>
+      <button id="openNbBtn" class="btn btn-amber">NOTEBOOK</button>
+      <button id="openTermBtn" class="btn">TERMINAL</button>
+    </div>
+  </header>
+
+  <!-- 3-COLUMN INTELLIGENCE WORKSPACE -->
+  <div class="shell">
+    <!-- LEFT SIDEBAR: 8 BRANCHES -->
+    <aside class="sidebar-left">
+      <div class="section-label">INVESTIGATION BRANCHES (8)</div>
+      <div id="branchList" class="branch-list"></div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Open record by ID</div>
+        <input id="openByIdInput" class="input" placeholder="e.g. DOC-001, PER-002" />
+      </div>
+
+      <div class="sidebar-section">
+        <pre id="caseMeta" class="case-meta" style="margin:0;white-space:pre-wrap;"></pre>
+      </div>
+
+      <div class="sidebar-section">
+        <button id="resetInvBtn" class="btn btn-danger" style="width:100%;">RESET INVESTIGATION</button>
+      </div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">
+        Standalone terminal: <a href="terminal.html">terminal.html</a>
+      </div>
+    </aside>
+
+    <!-- CENTER PANE -->
+    <main class="main-pane">
+      <nav class="mode-tabs">
+        <button class="mode-tab active" data-tab="briefing">BRIEFING</button>
+        <button class="mode-tab" data-tab="files">FILES (40)</button>
+        <button class="mode-tab" data-tab="audio">AUDIO LAB</button>
+        <button class="mode-tab" data-tab="image">IMAGE &amp; CCTV</button>
+        <button class="mode-tab" data-tab="map">MAP LAB</button>
+        <button class="mode-tab" data-tab="verify">VERIFY</button>
+      </nav>
+      <div id="mainScroll" class="main-scroll"></div>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar-right">
+      <div>
+        <div class="section-label">Access credential</div>
+        <input id="quickCredInput" class="input" placeholder="Submit token..." style="margin-bottom:6px;" />
+        <button id="quickCredBtn" class="btn" style="width:100%;">SUBMIT</button>
+      </div>
+
+      <div>
+        <div class="section-label">Credentials held</div>
+        <div id="credList" class="cred-list"></div>
+      </div>
+
+      <div>
+        <div class="section-label">Related records</div>
+        <div id="relatedList" class="mini-list"></div>
+      </div>
+
+      <div>
+        <div class="section-label">Evidence viewed</div>
+        <div id="viewedList" class="mini-list"></div>
+      </div>
+
+      <div>
+        <div class="section-label">Investigation notes</div>
+        <textarea id="sideNotes" class="notes-area" placeholder="Notes are saved in this browser."></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SLIDE-OVER TERMINAL -->
+  <div id="termOverlay" class="terminal-overlay">
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <span>BLACK ARCHIVE SYSTEM v4.7.2 // CTRL+K TO TOGGLE</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="terminal.html" style="font-size:10px;color:var(--amber);">POPOUT</a>
+          <button id="closeTermBtn" class="btn btn-dim" style="padding:2px 8px;">ESC</button>
+        </div>
+      </div>
+      <div id="termOutput" class="terminal-output"></div>
+      <div class="terminal-input-row">
+        <span class="t-prompt">BA-&gt;</span>
+        <input id="termInput" class="t-input" autocomplete="off" spellcheck="false" placeholder="Type HELP, LS, SEARCH, HEX, XOR, CARVE, ZERO, DIFF..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- FILE VIEWER MODAL -->
+  <div id="fileModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="fileModalTitle" style="color:var(--green);font-weight:700;font-size:12px;"></span>
+        <button class="btn btn-dim" data-close-modal>CLOSE</button>
+      </div>
+      <div id="fileModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- NOTEBOOK MODAL -->
+  <div id="notebookModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span style="color:var(--amber);font-weight:700;font-size:12px;">INVESTIGATION NOTEBOOK // PERSISTENT LOCAL STORAGE</span>
+        <button class="btn btn-dim" data-close-modal>CLOSE</button>
+      </div>
+      <div id="notebookModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CUTSCENE LAYER (Opening & Ending) -->
+  <div id="cutsceneLayer" class="cutscene-layer">
+    <canvas id="cutsceneCanvas" class="cutscene-canvas"></canvas>
+    <div id="cutsceneSub" class="cutscene-sub"></div>
+    <div class="cutscene-bar">
+      <button id="cutsceneMute" class="btn btn-dim">MUTE</button>
+      <button id="cutsceneSkip" class="btn btn-amber">SKIP [ESC]</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cutscenes.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/audio-lab.js"></script>
+  <script src="js/image-lab.js"></script>
+  <script src="js/map-lab.js"></script>
+  <script src="js/terminal-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
