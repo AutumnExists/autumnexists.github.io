@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALDEN ARCHIVE // Internal Oversight — HA-0903</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- HEADER BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <!-- Original geometric Oversight Shield Emblem -->
+      <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3L35 9V21C35 29.5 28.4 35.4 20 38C11.6 35.4 5 29.5 5 21V9L20 3Z" fill="#161d24" stroke="#d4a359" stroke-width="2"/>
+        <circle cx="20" cy="19" r="7" stroke="#679bb8" stroke-width="1.6"/>
+        <circle cx="20" cy="19" r="2.6" fill="#e6a23c"/>
+        <line x1="20" y1="9" x2="20" y2="12" stroke="#d4a359" stroke-width="1.4"/>
+        <line x1="20" y1="26" x2="20" y2="29" stroke="#d4a359" stroke-width="1.4"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-title">HALDEN ARCHIVE <span class="accent">//</span> CLASSIFIED INTEL</div>
+        <div id="brandSub" class="brand-sub">CASE FILE: HA-0903 // CLEARANCE: TOP SECRET — SECTOR 4</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="missionPill" class="status-pill amber hide-sm">MISSION STATUS: UNRESOLVED</span>
+      <span id="accessPill" class="status-pill red hide-sm">RESTRICTED ACCESS</span>
+      <button id="toggleDrawerBtn" class="btn btn-ghost">STATUS</button>
+      <button id="openNbBtn" class="btn btn-amber">NOTEBOOK</button>
+      <button id="openTermBtn" class="btn">TERMINAL</button>
+      <button id="replayIntroBtn" class="btn btn-ghost">INTRO</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE SHELL -->
+  <div class="shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left">
+      <div>
+        <div class="section-label">Tactical Navigation</div>
+        <div id="branchList" class="branch-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Decoder Tools / Quick Query</div>
+        <div class="query-row">
+          <div class="query-input-wrap">
+            <span class="query-icon">⌕</span>
+            <input id="openByIdInput" class="input" placeholder="DOC-001, PER-002..." />
+          </div>
+          <button id="quickQueryBtn" class="btn btn-amber" style="padding:7px 10px;">GO</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="resetInvBtn" class="btn btn-danger" style="width:100%;justify-content:center;">RESET CASE</button>
+      </div>
+
+      <!-- EMBEDDED COLLAPSIBLE MINI-TERMINAL -->
+      <div id="miniTermBox" class="mini-term">
+        <div id="miniTermHead" class="mini-term-head">
+          <span>&gt;_ QUICK TERMINAL</span>
+          <span style="color:var(--text-dim);">toggle</span>
+        </div>
+        <div class="mini-term-body">
+          <div id="miniTermOut" class="mini-term-out">Ready. Try: LS, STATUS, CAT DOC-003</div>
+          <div class="mini-term-in-row">
+            <span class="mono" style="color:var(--amber);font-size:11px;">&gt;</span>
+            <input id="miniTermIn" class="mini-term-in" placeholder="command..." autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN PANE -->
+    <main class="main-pane">
+      <div class="mode-bar">
+        <nav class="mode-tabs">
+          <button class="mode-tab active" data-tab="briefing">BRANCH &amp; VERIFY</button>
+          <button class="mode-tab" data-tab="audio">AUDIO LAB</button>
+          <button class="mode-tab" data-tab="image">OPTICS &amp; CCTV</button>
+          <button class="mode-tab" data-tab="map">MAP LAB</button>
+        </nav>
+        <div class="progress-readout">
+          <span id="topProgress">DECODING PROGRESS: <strong>0%</strong> // ENTRY 0/8</span>
+          <span id="missionTimer" class="mission-timer">00:00</span>
+        </div>
+      </div>
+      <div id="mainScroll" class="main-scroll"></div>
+    </main>
+
+    <!-- COLLAPSIBLE STATUS / CREDENTIALS / NOTES DRAWER -->
+    <div id="drawerBackdrop"></div>
+    <aside class="sidebar-right">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;">
+        <span class="section-label" style="margin:0;color:var(--amber);">CASE STATUS &amp; NOTES</span>
+        <button id="closeDrawerBtn" class="btn btn-ghost" style="padding:3px 9px;">CLOSE</button>
+      </div>
+      <div>
+        <div class="section-label">Quick Token Submit</div>
+        <input id="quickCredInput" class="input mono" placeholder="Submit token..." style="margin-bottom:6px;" />
+        <button id="quickCredBtn" class="btn btn-solid-amber" style="width:100%;justify-content:center;">SUBMIT TOKEN</button>
+      </div>
+      <div>
+        <div class="section-label">Credentials Held</div>
+        <div id="credList"></div>
+      </div>
+      <div>
+        <div class="section-label">Related Records</div>
+        <div id="relatedList" class="mini-list"></div>
+      </div>
+      <div>
+        <div class="section-label">Evidence Viewed</div>
+        <div id="viewedList" class="mini-list"></div>
+      </div>
+      <div>
+        <div class="section-label">Quick Notes</div>
+        <textarea id="sideNotes" class="notes-area" placeholder="Notes are saved locally in this browser."></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TERMINAL OVERLAY -->
+  <div id="termOverlay" class="terminal-overlay">
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <span>BLACK ARCHIVE SYSTEM v4.7.2 // CTRL+K TO TOGGLE</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="terminal.html" style="font-size:10px;color:var(--steel-bright);">POPOUT</a>
+          <button id="closeTermBtn" class="btn btn-ghost" style="padding:2px 8px;">ESC</button>
+        </div>
+      </div>
+      <div id="termOutput" class="terminal-output"></div>
+      <div class="terminal-input-row">
+        <span class="t-prompt">BA-&gt;</span>
+        <input id="termInput" class="t-input" autocomplete="off" spellcheck="false" placeholder="HELP | LS | CAT | SEARCH | HEX | XOR | CARVE | ZERO | BOOK" />
+      </div>
+    </div>
+  </div>
+
+  <!-- FROSTED SLATE DOCUMENT VIEWER MODAL -->
+  <div id="fileModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <button id="fileBackBtn" class="btn btn-amber" style="padding:5px 10px;">← BACK</button>
+          <span id="fileModalTitle" class="mono" style="color:var(--gold);font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+        </div>
+        <button class="btn btn-ghost" data-close-modal>CLOSE [ESC]</button>
+      </div>
+      <div id="fileModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- NOTEBOOK MODAL -->
+  <div id="notebookModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="mono" style="color:var(--amber);font-weight:700;font-size:12px;">INVESTIGATION NOTEBOOK // LOCAL STORAGE</span>
+        <button class="btn btn-ghost" data-close-modal>CLOSE</button>
+      </div>
+      <div id="notebookModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CUTSCENE LAYER -->
+  <div id="cutsceneLayer" class="cutscene-layer">
+    <canvas id="cutsceneCanvas" class="cutscene-canvas"></canvas>
+    <div id="cutsceneSub" class="cutscene-sub"></div>
+    <div class="cutscene-bar">
+      <button id="cutsceneMute" class="btn btn-ghost">MUTE</button>
+      <button id="cutsceneSkip" class="btn btn-amber">SKIP [ESC]</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cutscenes.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/audio-lab.js"></script>
+  <script src="js/image-lab.js"></script>
+  <script src="js/map-lab.js"></script>
+  <script src="js/terminal-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

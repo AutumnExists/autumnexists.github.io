@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALDEN // Printable Cardan Grille Stencil (GRID-C94)</title>
+  <style>
+    body {
+      margin: 0; padding: 24px;
+      background: #0f1419; color: #e2e8f0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .bar {
+      max-width: 780px; margin: 0 auto 18px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: #161d24; border: 1px solid #2b3642; border-radius: 6px;
+    }
+    button, a.btn {
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 7px 13px; border-radius: 4px; cursor: pointer; text-decoration: none;
+      border: 1px solid #4a7a96; background: #1e2a35; color: #dce8f2;
+    }
+    button.primary { background: #e6a23c; border-color: #e6a23c; color: #0f1419; }
+    .stage {
+      position: relative; width: 704px; height: 460px; margin: 0 auto;
+      border: 1px solid #2b3642; background: #fff; user-select: none; overflow: hidden;
+    }
+    .sheet { position: absolute; inset: 0; width: 704px; height: 460px; pointer-events: none; }
+    #stencilWrap {
+      position: absolute; left: 16px; top: 16px; width: 704px; height: 460px;
+      cursor: move; touch-action: none;
+    }
+    .instructions {
+      max-width: 780px; margin: 16px auto; font-size: 13px; color: #9fb0c0; line-height: 1.65;
+      background: #161d24; border: 1px solid #2b3642; padding: 14px 18px; border-radius: 6px;
+    }
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .print-only { display: block; font-size: 11px; margin-bottom: 10px; font-family: monospace; }
+      .stage { border: 1px solid #000; overflow: visible; width: 704px; height: 460px; }
+      #stencilWrap { position: static !important; left: 0 !important; top: 0 !important; }
+      #cipherImg { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar no-print">
+    <div>
+      <strong style="color:#e6a23c;letter-spacing:.04em;">CARDAN GRILLE STENCIL // GRID-C94</strong>
+      <div style="font-size:11px;color:#8fa0b0;">Print at 100% scale &amp; cut out the white squares — or drag the stencil below!</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="snapBtn">SNAP TO ALIGN</button>
+      <button class="primary" onclick="window.print()">PRINT STENCIL</button>
+      <a class="btn" href="../downloads/08_FIELD_MEDIA/HALL_C_DECODE_SHEET.png" download>DL CIPHER PNG</a>
+      <a class="btn" href="../index.html">← BACK</a>
+    </div>
+  </div>
+
+  <div class="print-only">CUT OUT ALL 16 DASHED SQUARES BELOW. LAY DIRECTLY OVER PRINTED <strong>HALL_C_DECODE_SHEET.png</strong> (100% SCALE).</div>
+
+  <div class="stage" id="stage">
+    <img id="cipherImg" class="sheet" src="../downloads/08_FIELD_MEDIA/HALL_C_DECODE_SHEET.png" alt="Cardan cipher grid" />
+    <div id="stencilWrap"></div>
+  </div>
+
+  <div class="instructions no-print">
+    <strong>Two ways to solve:</strong><br>
+    1. <strong>Physical print:</strong> Download &amp; print <code>HALL_C_DECODE_SHEET.png</code> at 100%, then click <strong>PRINT STENCIL</strong> above, cut out the 16 dashed holes, and lay the stencil over the corner registration marks.<br>
+    2. <strong>Interactive overlay:</strong> Drag the dark stencil mask directly across the grid until the red registration crosses align (or hit <strong>SNAP TO ALIGN</strong>).
+  </div>
+
+  <script>
+    fetch("../data/cardan_grid.json").then((r) => r.json()).then((g) => {
+      const wrap = document.getElementById("stencilWrap");
+      const holesRects = g.holes.map(([r, c]) => {
+        const x = g.padX + c * g.cell;
+        const y = g.padY + r * g.cell;
+        return `<rect x="${x}" y="${y}" width="${g.cell}" height="${g.cell}" fill="black" />`;
+      }).join("");
+      const dashed = g.holes.map(([r, c]) => {
+        const x = g.padX + c * g.cell;
+        const y = g.padY + r * g.cell;
+        return `<rect x="${x}" y="${y}" width="${g.cell}" height="${g.cell}" fill="none" stroke="#e6a23c" stroke-width="1.5" stroke-dasharray="4,3" />`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${g.width} ${g.height}" width="${g.width}" height="${g.height}">
+          <defs>
+            <mask id="cardanMask">
+              <rect x="0" y="0" width="${g.width}" height="${g.height}" fill="white" />
+              ${holesRects}
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="${g.width}" height="${g.height}" fill="rgba(18,24,30,0.96)" mask="url(#cardanMask)" />
+          <rect x="20" y="20" width="${g.width - 40}" height="${g.height - 40}" fill="none" stroke="#e6a23c" stroke-width="2" />
+          ${dashed}
+          <text x="36" y="48" fill="#e6a23c" font-family="monospace" font-size="13" font-weight="bold">CUTOUT STENCIL // GRID-C94 — DRAG TO ALIGN</text>
+        </svg>
+      `;
+
+      let dragging = false, sx = 0, sy = 0, ox = 16, oy = 16;
+      wrap.onpointerdown = (e) => { dragging = true; sx = e.clientX; sy = e.clientY; wrap.setPointerCapture(e.pointerId); };
+      wrap.onpointermove = (e) => {
+        if (!dragging) return;
+        const nx = ox + (e.clientX - sx), ny = oy + (e.clientY - sy);
+        wrap.style.left = nx + "px"; wrap.style.top = ny + "px";
+      };
+      wrap.onpointerup = (e) => {
+        dragging = false;
+        ox += (e.clientX - sx); oy += (e.clientY - sy);
+      };
+      document.getElementById("snapBtn").onclick = () => {
+        ox = 0; oy = 0; wrap.style.left = "0px"; wrap.style.top = "0px";
+      };
+    });
+  </script>
+</body>
+</html>

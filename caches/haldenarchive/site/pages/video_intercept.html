@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalMirror // Halden Emergency Intercept (Unlisted)</title>
+  <style>
+    body { margin: 0; font-family: Inter, "Segoe UI", sans-serif; background: #0f1419; color: #e2e8f0; }
+    header { background: #161d24; border-bottom: 1px solid #2b3642; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .layout { max-width: 1120px; margin: 22px auto; padding: 0 20px 60px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; }
+    canvas { width: 100%; background: #090d11; border: 1px solid #2b3642; border-radius: 6px; display: block; }
+    .controls { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+    button, a.pill {
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 4px;
+      background: #1e2730; color: #e2e8f0; border: 1px solid #2b3642; cursor: pointer; text-decoration: none;
+    }
+    button.play { background: #e6a23c; color: #0f1419; border-color: #e6a23c; }
+    .desc, .side-card { background: #161d24; border: 1px solid #2b3642; border-radius: 6px; padding: 16px; margin-top: 14px; font-size: 13px; line-height: 1.6; color: #b5c3d1; }
+    .chapter { display: block; width: 100%; text-align: left; margin-bottom: 6px; background: #0f1419; }
+    .comment { padding: 10px 0; border-bottom: 1px solid #232d37; font-size: 12.5px; }
+    a { color: #67a4c6; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong style="color:#c0392b;">▶</strong> <strong style="letter-spacing:.06em;">SignalMirror</strong> <span style="color:#738699;font-size:12px;">// Unlisted Broadcast Archive</span></div>
+    <a class="pill" href="../index.html">← BACK TO ARCHIVE</a>
+  </header>
+
+  <div class="layout">
+    <div>
+      <canvas id="vid" width="760" height="428"></canvas>
+      <div class="controls">
+        <button class="play" id="playBtn">▶ PLAY INTERCEPT</button>
+        <input id="scrub" type="range" min="0" max="20" step="0.1" value="0" style="flex:1;" />
+        <span id="timeLbl" style="font-family:monospace;font-size:12px;color:#e6a23c;">00:00 / 00:20</span>
+      </div>
+      <h1 style="font-size:20px;margin:16px 0 4px;">[UNLISTED] Halden Station Emergency Intercept — 14 Mar 2009 (CH-07 / CAM-N4)</h1>
+      <div style="font-size:12px;color:#7f92a5;">Uploaded by <strong>Custodian H-0</strong> · 2026 Mirror · 4 chapters · Audio synthesized live</div>
+
+      <div class="desc">
+        <strong>Description:</strong><br>
+        Reconstructed multi-channel video intercept pairing the <strong>01:52</strong> alarm mute, <strong>CH-07</strong> override, <strong>02:31</strong> Hall C entry, and <strong>02:36</strong> unlogged north culvert exit.<br><br>
+        <strong>Helpful External Field Tools &amp; Tutorials (Open in new tab):</strong><br>
+        • <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">CyberChef (Base32 / Caesar / Vigenère / Rail-Fence / XOR decoder)</a><br>
+        • <a href="https://www.youtube.com/results?search_query=audio+spectrogram+hidden+message+tutorial" target="_blank" rel="noopener">YouTube: How to read hidden messages in audio spectrograms</a><br>
+        • <a href="https://www.youtube.com/results?search_query=learn+morse+code+and+dtmf+tones+decoding" target="_blank" rel="noopener">YouTube: Decoding Morse code &amp; DTMF tones</a><br>
+        • <a href="cardan_overlay.html">Open Printable Cardan Grille Stencil →</a>
+      </div>
+
+      <div class="desc">
+        <strong style="color:#e6a23c;">Comments (3)</strong>
+        <div class="comment"><strong>@VaultB_Archivist</strong>: Jump to <strong>00:15</strong> — the north culvert camera caught someone carrying TAPE-09C out alive.</div>
+        <div class="comment"><strong>@SignalHunter</strong>: If Reel 06 sounds like alien gibberish, hit <strong>REVERSE</strong> in Audio Lab before viewing the spectrogram!</div>
+        <div class="comment"><strong>@H-0</strong>: Check the <a href="news_archive_2026.html">2026 News Wire</a> and <a href="cole_campaign.html">Cole Campaign Page</a> — compare every single timestamp against +48 minutes.</div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="side-card" style="margin-top:0;">
+        <div style="font-size:11px;letter-spacing:.1em;color:#e6a23c;margin-bottom:10px;font-weight:700;">INTERCEPT CHAPTERS</div>
+        <button class="chapter" data-t="0">00:00 — Alarm Bus Live (01:50)</button>
+        <button class="chapter" data-t="5">00:05 — EXEC-04 Mute (01:52:08)</button>
+        <button class="chapter" data-t="10">00:10 — CH-07 Override → Muster A</button>
+        <button class="chapter" data-t="15">00:15 — Culvert Exit (02:36 / C-94)</button>
+      </div>
+      <div class="side-card">
+        <div style="font-size:11px;letter-spacing:.1em;color:#67a4c6;margin-bottom:8px;font-weight:700;">DOWNLOADABLE REELS (.GIF)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+          <a href="../downloads/05_MEDIA/CCTV_CAM_C2_LOOP.gif" download>CAM-C2 Hall C Door (.gif)</a>
+          <a href="../downloads/08_FIELD_MEDIA/SURVEILLANCE_NORTH_GATE.gif" download>CAM-N4 Culvert Exit (.gif)</a>
+          <a href="../downloads/08_FIELD_MEDIA/HALL_C_PRESSURE_FEED.gif" download>SCADA Pressure Feed (.gif)</a>
+          <a href="../print/PRINT_FIELD_CHECKLIST.html">Printable Field Worksheet</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const cv = document.getElementById("vid"), ctx = cv.getContext("2d");
+    const scrub = document.getElementById("scrub"), timeLbl = document.getElementById("timeLbl"), playBtn = document.getElementById("playBtn");
+    let t = 0, playing = false, last = 0, ac = null;
+
+    function beep(f, d = 0.08) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f; g.gain.value = 0.03; o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + d);
+      } catch {}
+    }
+
+    function draw(sec) {
+      ctx.fillStyle = "#080c10"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = "#1c2630";
+      for (let x = 0; x < cv.width; x += 38) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); ctx.stroke(); }
+      ctx.fillStyle = "#e6a23c"; ctx.font = "bold 14px monospace";
+      if (sec < 5) {
+        ctx.fillText("CHAPTER 01 // 01:50 UTC — ALARM BUS NORMAL", 34, 48);
+        ctx.strokeStyle = "#3d9970"; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 34; x < cv.width - 34; x += 4) {
+          const y = 220 + Math.sin(x * 0.05 + sec * 12) * 58;
+          x === 34 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      } else if (sec < 10) {
+        ctx.fillStyle = "#c0392b";
+        ctx.fillText("CHAPTER 02 // 01:52:08 UTC — MANUAL MUTE (EXEC-04)", 34, 48);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 28px monospace";
+        ctx.fillText("ALARM BUS: SILENCED", 34, 150);
+        ctx.font = "16px monospace"; ctx.fillStyle = "#e6a23c";
+        ctx.fillText("OFFICIAL REPORT SKEW: +48 MIN (01:52 -> 02:40)", 34, 200);
+        ctx.fillText("DAMPER DMP-C4: FAIL CLOSED (-4.2M LOW BAY)", 34, 236);
+      } else if (sec < 15) {
+        ctx.fillStyle = "#3d9970";
+        ctx.fillText("CHAPTER 03 // 01:53:44 UTC — CH-07 EMERGENCY OVERRIDE", 34, 48);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 22px monospace";
+        ctx.fillText('"IGNORE MUSTER B — IT IS DOWNWIND!"', 34, 165);
+        ctx.fillStyle = "#67a4c6"; ctx.font = "16px monospace";
+        ctx.fillText('"MOVE ALL NIGHT CREW TO MUSTER A NOW." — I. VARGA (HS-0419)', 34, 212);
+      } else {
+        ctx.fillStyle = "#e6a23c";
+        ctx.fillText("CHAPTER 04 // 02:36:14 UTC — NORTH CREEK CULVERT (UNLOGGED)", 34, 48);
+        ctx.fillStyle = "#2b3642"; ctx.beginPath(); ctx.arc(210, 260, 74, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = "#040608"; ctx.beginPath(); ctx.arc(210, 260, 52, Math.PI, 0); ctx.fill();
+        const px = 210 + (sec - 15) * 62;
+        ctx.fillStyle = "#67a4c6"; ctx.fillRect(px, 210, 18, 50);
+        ctx.fillStyle = "#3d9970"; ctx.fillRect(px + 18, 228, 14, 18); // TAPE-09C
+        ctx.fillStyle = "#e6a23c"; ctx.font = "bold 18px monospace";
+        ctx.fillText("CONDUIT-94 EXIT CONFIRMED — HS-0419 SURVIVED", 34, 360);
+      }
+      timeLbl.textContent = `00:${String(Math.floor(sec)).padStart(2,"0")} / 00:20`;
+      scrub.value = sec;
+    }
+
+    let prevSecInt = -1;
+    function tick(now) {
+      if (!playing) return;
+      t = Math.min(20, t + (now - last) / 1000); last = now;
+      const si = Math.floor(t);
+      if (si !== prevSecInt) { prevSecInt = si; if (si < 5) beep(520); else if (si === 5) beep(880, 0.2); }
+      draw(t);
+      if (t >= 20) { playing = false; playBtn.textContent = "▶ PLAY INTERCEPT"; return; }
+      requestAnimationFrame(tick);
+    }
+    playBtn.onclick = () => {
+      if (t >= 20) t = 0;
+      playing = !playing;
+      playBtn.textContent = playing ? "❚❚ PAUSE" : "▶ PLAY INTERCEPT";
+      if (playing) { last = performance.now(); requestAnimationFrame(tick); }
+    };
+    scrub.oninput = () => { t = Number(scrub.value); draw(t); };
+    document.querySelectorAll(".chapter").forEach((b) => b.onclick = () => { t = Number(b.dataset.t); draw(t); });
+    draw(0);
+  </script>
+</body>
+</html>

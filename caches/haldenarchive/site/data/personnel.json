@@ -1,0 +1,42 @@
+[
+  {
+    "badge": "HS-0001",
+    "name": "D. Cole",
+    "role": "Site Director",
+    "status": "archived",
+    "year": 2009,
+    "flag": "EXEC-04 / Nominee 2026"
+  },
+  {
+    "badge": "HS-0214",
+    "name": "T. Reyes",
+    "role": "Records Clerk",
+    "status": "archived",
+    "year": 2009,
+    "flag": "Built secret mirror"
+  },
+  {
+    "badge": "HS-0308",
+    "name": "K. Halvorsen",
+    "role": "Night Shift Lead",
+    "status": "archived",
+    "year": 2009,
+    "flag": "Watch read 01:54"
+  },
+  {
+    "badge": "HS-0419",
+    "name": "I. Varga",
+    "role": "Ventilation Tech",
+    "status": "expunged",
+    "year": 2009,
+    "flag": "Filed WO-090311-C4 / H-0"
+  },
+  {
+    "badge": "HS-0882",
+    "name": "E. Marsh",
+    "role": "Ventilation Tech (Ghost)",
+    "status": "active",
+    "year": 2009,
+    "flag": "Hired 16d AFTER incident"
+  }
+]

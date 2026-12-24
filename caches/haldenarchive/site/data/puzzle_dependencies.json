@@ -1,0 +1,195 @@
+[
+  {
+    "id": "BR-01",
+    "code": "DOSSIER",
+    "title": "PERSONNEL",
+    "status_default": "active",
+    "unlock_requires": [],
+    "hint": "Compare the locker assignments and read what was painted over, not what was typed on top.",
+    "brief": "Establish who actually worked Hall C night shift on 14 March 2009, expose the ghost reassignment, and recover the clerk's hidden key from the badge matrix.",
+    "prompt": "Submit reconstructed badge & identity token (format: HS-XXXX-NAME):",
+    "token_hashes": [
+      "a77e5e3e2a6730c04cb2bcc16e8550882f9c1f1d58f1a79629f1fdf455889300",
+      "442c53f4bfb59504db03e04ef6fc965fbb63a5c41c8cd5fbb026c67df266757e"
+    ],
+    "cred_label": "PERSONNEL IDENTITY RECOVERED (HS-0419)",
+    "file_ids": [
+      "DOC-001",
+      "DOC-002",
+      "DOC-003",
+      "PER-001",
+      "PER-002",
+      "PER-003",
+      "PER-004",
+      "PER-005",
+      "PER-006"
+    ],
+    "fragment_hint": "Key unlocks .draft_reyes.eml in EMAIL_EXPORT_01.zip"
+  },
+  {
+    "id": "BR-02",
+    "code": "SIGNALS",
+    "title": "COMMS & AUDIO",
+    "status_default": "active",
+    "unlock_requires": [],
+    "hint": "Subtract what both ears hear equally, then look at sound as an image.",
+    "brief": "Decode Morse, Base32+Caesar teletype, stereo L-R phase-cancelled DTMF, and the spectrogram reel to reconstruct the real CH-07 override.",
+    "prompt": "Submit true mute time & safe muster token (format: XXXX-MUSTER-X):",
+    "token_hashes": [
+      "9d3735072a68498fa3230998f21f46dec669e7fe54124d6c59b68c4abc36efb1",
+      "1dd6040b0f250e3005d98c8e84976d36df71190f56b7fcc647212c86e408dd3d"
+    ],
+    "cred_label": "TRUE MUTE TIME & RADIO OVERRIDE VERIFIED",
+    "file_ids": [
+      "COM-001",
+      "COM-002",
+      "COM-003",
+      "COM-004",
+      "COM-005",
+      "MED-001",
+      "MED-002",
+      "MED-003"
+    ],
+    "fragment_hint": "L-R DTMF sequence holds LAT decimal minutes fragment"
+  },
+  {
+    "id": "BR-03",
+    "code": "OPTICS",
+    "title": "IMAGES & CCTV",
+    "status_default": "active",
+    "unlock_requires": [],
+    "hint": "One frame lies between the blinks, and two frames that look identical rarely are.",
+    "brief": "Inspect CCTV Frame 09, run pixel diff between Frame A and Frame B, isolate RGB channels on the signal plate, and read the scanned memo's margin dots.",
+    "prompt": "Submit executive override action token (format: EXECXX-XXXXX):",
+    "token_hashes": [
+      "28f7d80743f56b03198544bf4877c5f8cc49c9d75bcf40f0786f92969916aef1",
+      "aff3e6a7f4a5905e7de12d4f6538dd568299ec678e467b49588ec90bc5e4cabd",
+      "3ba99234ecd11b6727c47bc0f54552c9c798b684e32fca7e6d3d2457eccb7749"
+    ],
+    "cred_label": "CCTV & OPTICS TAMPER PROOF VERIFIED",
+    "file_ids": [
+      "MED-006",
+      "MED-007",
+      "MED-008",
+      "TEC-004",
+      "INC-005",
+      "COM-005"
+    ],
+    "fragment_hint": "Pixel diff A-B holds LAT minutes integer fragment"
+  },
+  {
+    "id": "BR-04",
+    "code": "TELEMETRY",
+    "title": "TECH & CRYPTO",
+    "status_default": "active",
+    "unlock_requires": [],
+    "hint": "Forty-eight minutes in seconds, and forty-eight in decimal, open the same door.",
+    "brief": "Decode the number station FSK burst, XOR-decrypt DATA_EXPORT.bin, carve the embedded PNG from UNKNOWN_FORMAT.dat, and prove the tape destruction certificate is forged.",
+    "prompt": "Submit clock skew tamper token (format: OFFSET-XX-XXXXXX):",
+    "token_hashes": [
+      "e2ae637ffe5c8016dc46e6b77983e2ffdaae6d85d304d667be96810fe1925b0a",
+      "42c1a818f55a5bb2d9a327ddba1a6a90175a88df190b1c62b823892d08fd7a56"
+    ],
+    "cred_label": "CLOCK SKEW & BINARY TELEMETRY VERIFIED",
+    "file_ids": [
+      "TEC-001",
+      "TEC-002",
+      "TEC-003",
+      "MED-005",
+      "INC-006"
+    ],
+    "fragment_hint": "XOR payload holds LON minutes integer; carved PNG holds DEG datum"
+  },
+  {
+    "id": "BR-05",
+    "code": "CARTOGRAPHY",
+    "title": "MAPS & PLUME",
+    "status_default": "active",
+    "unlock_requires": [],
+    "hint": "Turn the clock back fifteen years beneath Hall C, then check which way the wind blows.",
+    "brief": "Compare the 2009 official site map against the archived 1994 blueprint and overlay the WSW 245\u00b0 gas plume to prove both lethality of Muster B and Varga's escape route.",
+    "prompt": "Submit hidden exit route token (format: XXXXXXX-XX-XXX):",
+    "token_hashes": [
+      "029493eb6a490bfae0e7b1f4ba3cc514885e47c940f012f722bf38818f28d924",
+      "84ba9a4a4d10db3971abbfa96ced5a1d9bee259f6e1ea38be4e8f676629ff86b",
+      "b70c32605fd7946b59a6cacbb18d86a1a202dd8bedf60c5a46498edf9fa081a9"
+    ],
+    "cred_label": "UNBADGED 1994 CONDUIT & PLUME VERIFIED",
+    "file_ids": [
+      "GEO-001",
+      "GEO-002",
+      "GEO-003",
+      "GEO-004",
+      "GEO-005"
+    ],
+    "fragment_hint": "1994 blueprint carries Sector DEG datum"
+  },
+  {
+    "id": "BR-06",
+    "code": "CHRONOLOGY",
+    "title": "TIMELINE",
+    "status_default": "active",
+    "unlock_requires": [],
+    "hint": "Before March fourteenth came a work order, and before the work order came a greased hinge.",
+    "brief": "Reconcile the mundane maintenance log, Rail-Fence dispatch, witness statements, and official closure order to establish the true pre-incident sequence.",
+    "prompt": "Submit suppressed work order identifier (format: WO-XXXXXX-XX):",
+    "token_hashes": [
+      "965680ddec8eb2dd1384a0023e97830275891966953d0cbd5ed8980067bf4dc9",
+      "27a578da82f4e058668c0a8c1d5446a01ca131b6bdd993d23b472d07c11a9fee"
+    ],
+    "cred_label": "PRE-INCIDENT CHRONOLOGY VERIFIED",
+    "file_ids": [
+      "INC-001",
+      "INC-003",
+      "INC-004",
+      "COM-006",
+      "PER-005"
+    ],
+    "fragment_hint": "Establishes 09 Mar hatch maintenance & 11 Mar warning"
+  },
+  {
+    "id": "BR-07",
+    "code": "CUSTODY",
+    "title": "PROVENANCE",
+    "status_default": "locked",
+    "unlock_requires": [
+      "BR-04",
+      "BR-05",
+      "BR-06"
+    ],
+    "hint": "Inspect what occupies zero pixels between Reyes's words, and read the last spectrogram.",
+    "brief": "Uncover who secretly built the mirror archive, who actually released it in 2026, and what happened to I. Varga after entering Hall C.",
+    "prompt": "Submit custody codeword from H-0 book cipher (format: XXXXX-XXXXX-XXXXXX):",
+    "token_hashes": [
+      "6c1b1b10d45ce6c165b021722fab7f7d5d2c11c0040af788845421d6afd4d4b6",
+      "94300d089238b874546a50f568bc3956c54df7ffa64073ed02a4d19e15c98435"
+    ],
+    "cred_label": "DEAD-MAN SWITCH & SURVIVAL CONFIRMED",
+    "file_ids": [
+      "MSC-001",
+      "MSC-002",
+      "MED-004",
+      "INC-002"
+    ],
+    "fragment_hint": "Spectrogram #2 holds LON decimal minutes fragment"
+  },
+  {
+    "id": "BR-08",
+    "code": "SYNTHESIS",
+    "title": "FINAL DROP",
+    "status_default": "locked",
+    "unlock_requires": [
+      "BR-07"
+    ],
+    "hint": "Seven conclusions explain the cover-up. Six fragments from six branches locate the receipt.",
+    "brief": "Submit your complete evidence-backed reconstruction of the 2009 cover-up and the assembled DDM geocache coordinates to unlock the final signed transmission.",
+    "prompt": "Complete the 7-point Final Reconstruction + DDM coordinates below.",
+    "token_hashes": [],
+    "cred_label": "CASE HA-0903 CLOSED \u2014 FIELD CACHE LOCATED",
+    "file_ids": [
+      "DOC-003",
+      "MSC-002"
+    ],
+    "fragment_hint": "Combine all 6 DDM fragments from BR-02, BR-03, BR-04, BR-05, BR-07"
+  }
+]
